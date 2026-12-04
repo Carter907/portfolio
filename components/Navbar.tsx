@@ -13,7 +13,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Blog", href: "https://carters-blog.vercel.app/", external: true },
   { label: "Showcase", href: "/showcase" },
-  { label: "Experience", href: "/experience" },
+  { label: "Resume", href: "/resume" },
   { label: "Contact Me", href: "/contact-me" },
 ];
 
