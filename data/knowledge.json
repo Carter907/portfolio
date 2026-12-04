@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "slug": "http-knowledge-graph",
+    "title": "HTTP The Definitive Guide",
+    "description": "Core HTTP/1.x protocol, web architecture, authentication, TLS security, entities, and content negotiation knowledge graph derived from HTTP: The Definitive Guide (Parts I-IV).",
+    "guideCount": 160,
+    "scopes": [
+      "definition",
+      "description",
+      "explanation",
+      "lesson"
+    ],
+    "href": "/knowledge/http-knowledge-graph/index.html",
+    "updatedAt": "2026-12-04T08:30:14.191Z"
+  }
+]

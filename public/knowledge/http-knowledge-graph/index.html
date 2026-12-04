@@ -1,0 +1,4264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTTP The Definitive Guide</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="assets/style.css" />
+
+    
+    <link rel="stylesheet" href="assets/vendor/katex/katex.min.css" />
+    <script defer src="assets/vendor/katex/katex.min.js"></script>
+    <script
+      defer
+      src="assets/vendor/katex/contrib/auto-render.min.js"
+      onload="
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true },
+          ],
+          throwOnError: false,
+        })
+      "
+    ></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-home-link active">
+          <span class="home-title">Home</span>
+        </a>
+      </div>
+
+      
+      <div class="sidebar-section sidebar-section-tours">
+        <h3 class="sidebar-heading">
+          <span class="sidebar-heading-accent"></span>
+          <span class="sidebar-heading-text">Tours</span>
+        </h3>
+        
+        <details class="sidebar-tour-group" data-group-id="tour-Part I: HTTP - The Web&#39;s Foundation">
+          <summary class="sidebar-tour-summary">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-tour-name">Part I: HTTP - The Web&#39;s Foundation</span>
+            <span class="sidebar-count">(4)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="01_Overview_of_HTTP/Overview%20of%20HTTP.html">Overview of HTTP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="02_URLs_and_Resources/URLs%20and%20Resources.html">URLs and Resources</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/HTTP%20Messages.html">HTTP Messages</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/Connection%20Management.html">Connection Management</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-tour-group" data-group-id="tour-Part II: HTTP Architecture &amp; Intermediaries">
+          <summary class="sidebar-tour-summary">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-tour-name">Part II: HTTP Architecture &amp; Intermediaries</span>
+            <span class="sidebar-count">(5)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="05_Web_Servers/Web%20Servers.html">Web Servers</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="06_Proxies/Proxies.html">Proxies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Caching.html">Caching</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="08_Gateways_Tunnels_and_Relays/Gateways%20Tunnels%20and%20Relays.html">Gateways Tunnels and Relays</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="09_Web_Robots/Web%20Robots.html">Web Robots</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-tour-group" data-group-id="tour-Part III: Identification, Authorization, and Security">
+          <summary class="sidebar-tour-summary">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-tour-name">Part III: Identification, Authorization, and Security</span>
+            <span class="sidebar-count">(4)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="10_Client_Identification_and_Cookies/Client%20Identification%20and%20Cookies.html">Client Identification and Cookies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="11_Basic_Authentication/Basic%20Authentication.html">Basic Authentication</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="12_Digest_Authentication/Digest%20Authentication.html">Digest Authentication</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/Secure%20HTTP.html">Secure HTTP</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-tour-group" data-group-id="tour-Part IV: Entities, Encodings, and Internationalization">
+          <summary class="sidebar-tour-summary">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-tour-name">Part IV: Entities, Encodings, and Internationalization</span>
+            <span class="sidebar-count">(3)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Entities%20and%20Encodings.html">Entities and Encodings</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="15_Internationalization/Internationalization.html">Internationalization</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="16_Content_Negotiation_and_Transcoding/Content%20Negotiation%20and%20Transcoding.html">Content Negotiation and Transcoding</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-tour-group" data-group-id="tour-Track: HTTP Performance &amp; Caching">
+          <summary class="sidebar-tour-summary">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-tour-name">Track: HTTP Performance &amp; Caching</span>
+            <span class="sidebar-count">(10)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/Connection%20Management.html">Connection Management</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/HTTP%201.1%20Persistent%20Connections.html">HTTP 1.1 Persistent Connections</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/HTTP%20Pipelining.html">HTTP Pipelining</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Caching.html">Caching</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Cache%20Freshness%20and%20Expiration.html">Cache Freshness and Expiration</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Conditional%20GET%20Validation.html">Conditional GET Validation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Chunked%20Transfer%20Encoding.html">Chunked Transfer Encoding</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Content-Encoding%20gzip%20and%20deflate.html">Content-Encoding gzip and deflate</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Range%20and%20206%20Partial%20Content.html">Range and 206 Partial Content</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Delta%20Encoding%20and%20Instance%20Manipulation.html">Delta Encoding and Instance Manipulation</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-tour-group" data-group-id="tour-Track: Web Security &amp; Trust">
+          <summary class="sidebar-tour-summary">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-tour-name">Track: Web Security &amp; Trust</span>
+            <span class="sidebar-count">(8)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="10_Client_Identification_and_Cookies/Client%20Identification%20and%20Cookies.html">Client Identification and Cookies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="11_Basic_Authentication/Basic%20Authentication.html">Basic Authentication</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="12_Digest_Authentication/Digest%20Authentication.html">Digest Authentication</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/Secure%20HTTP.html">Secure HTTP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/HTTPS%20and%20TLS%20Handshake.html">HTTPS and TLS Handshake</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/Server%20Certificate%20and%20Hostname%20Validation.html">Server Certificate and Hostname Validation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="08_Gateways_Tunnels_and_Relays/CONNECT%20Method%20and%20SSL%20Tunneling.html">CONNECT Method and SSL Tunneling</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/HTTPS%20CONNECT%20Tunneling.html">HTTPS CONNECT Tunneling</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+      </div>
+      
+
+      
+      <div class="sidebar-section sidebar-section-scopes">
+        <h3 class="sidebar-heading">
+          <span class="sidebar-heading-accent"></span>
+          <span class="sidebar-heading-text">Scopes</span>
+        </h3>
+        
+        <details class="sidebar-scope-group" data-group-id="scope-definition">
+          <summary class="sidebar-scope-title">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-scope-name">definition</span>
+            <span class="sidebar-count">(102)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/1xx%20Informational%20and%20100%20Continue.html">1xx Informational and 100 Continue</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/2xx%20Success%20Status%20Codes.html">2xx Success Status Codes</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/3xx%20Redirection%20Status%20Codes.html">3xx Redirection Status Codes</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/4xx%20Client%20Error%20Status%20Codes.html">4xx Client Error Status Codes</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/5xx%20Server%20Error%20Status%20Codes.html">5xx Server Error Status Codes</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="12_Digest_Authentication/Authentication-Info%20and%20Mutual%20Auth.html">Authentication-Info and Mutual Auth</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="02_URLs_and_Resources/Base%20URLs.html">Base URLs</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="11_Basic_Authentication/Base-64%20Credential%20Encoding.html">Base-64 Credential Encoding</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="11_Basic_Authentication/Basic%20Auth%20Security%20Flaws.html">Basic Auth Security Flaws</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="08_Gateways_Tunnels_and_Relays/Blind%20Relays%20and%20Connection%20Pitfalls.html">Blind Relays and Connection Pitfalls</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="08_Gateways_Tunnels_and_Relays/CGI%20and%20Application%20Server%20Gateways.html">CGI and Application Server Gateways</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="08_Gateways_Tunnels_and_Relays/CONNECT%20Method%20and%20SSL%20Tunneling.html">CONNECT Method and SSL Tunneling</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Cache%20Hits%20Misses%20and%20Revalidation.html">Cache Hits Misses and Revalidation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Cache%20Processing%20and%20Age%20Calculation.html">Cache Processing and Age Calculation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Cache-Control%20Request%20Directives.html">Cache-Control Request Directives</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="15_Internationalization/Character%20Sets%20Accept-Charset%20and%20UTF-8.html">Character Sets Accept-Charset and UTF-8</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Chunked%20Transfer%20Encoding.html">Chunked Transfer Encoding</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="06_Proxies/Client%20Proxy%20Config%20PAC%20and%20WPAD.html">Client Proxy Config PAC and WPAD</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="16_Content_Negotiation_and_Transcoding/Client-Driven%20vs%20Server-Driven%20Negotiation.html">Client-Driven vs Server-Driven Negotiation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="08_Gateways_Tunnels_and_Relays/Client-Side%20and%20Server-Side%20Protocol%20Gateways.html">Client-Side and Server-Side Protocol Gateways</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Conditional%20GET%20Validation.html">Conditional GET Validation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/Connection%20Hop-by-Hop%20Header.html">Connection Hop-by-Hop Header</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Content-Encoding%20gzip%20and%20deflate.html">Content-Encoding gzip and deflate</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Content-Type%20and%20Multipart%20Bodies.html">Content-Type and Multipart Bodies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="10_Client_Identification_and_Cookies/Cookies%20Caching%20and%20Privacy.html">Cookies Caching and Privacy</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="09_Web_Robots/Crawler%20Request%20Headers%20and%20Etiquette.html">Crawler Request Headers and Etiquette</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="12_Digest_Authentication/Cryptographic%20Nonces%20and%20Replay%20Prevention.html">Cryptographic Nonces and Replay Prevention</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/Delayed%20Acks%20and%20Nagle%20Algorithm.html">Delayed Acks and Nagle Algorithm</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Delta%20Encoding%20and%20Instance%20Manipulation.html">Delta Encoding and Instance Manipulation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="12_Digest_Authentication/Digest%20A1%20A2%20and%20KD%20Calculations.html">Digest A1 A2 and KD Calculations</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/Digital%20Signatures%20and%20X.509%20Certificates.html">Digital Signatures and X.509 Certificates</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="05_Web_Servers/Docroots%20and%20Virtual%20Host%20Mapping.html">Docroots and Virtual Host Mapping</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/Entity%20Body%20Framing.html">Entity Body Framing</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Entity%20Framing%20Content-Length%20and%20Content-MD5.html">Entity Framing Content-Length and Content-MD5</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="05_Web_Servers/Event-Driven%20and%20Multiplexed%20IO.html">Event-Driven and Multiplexed IO</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Expires%20and%20Cache-Control%20max-age.html">Expires and Cache-Control max-age</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="10_Client_Identification_and_Cookies/Fat%20URLs%20and%20Session%20Rewriting.html">Fat URLs and Session Rewriting</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="16_Content_Negotiation_and_Transcoding/Format%20Conversion%20and%20Content%20Synthesis.html">Format Conversion and Content Synthesis</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="06_Proxies/Forward%20Reverse%20and%20Intercepting%20Proxies.html">Forward Reverse and Intercepting Proxies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Freshness%20Lifetime%20Heuristic.html">Freshness Lifetime Heuristic</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="06_Proxies/Full%20vs%20Partial%20Proxy%20URIs.html">Full vs Partial Proxy URIs</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/GET%20and%20HEAD%20Methods.html">GET and HEAD Methods</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/General%20and%20Entity%20Headers.html">General and Entity Headers</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/Graceful%20Close%20and%20Half%20Close.html">Graceful Close and Half Close</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="09_Web_Robots/HTML%20Robots%20META%20Tags.html">HTML Robots META Tags</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/HTTP%201.0%20Keep-Alive%20and%20Proxy-Connection.html">HTTP 1.0 Keep-Alive and Proxy-Connection</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/HTTP%201.1%20Persistent%20Connections.html">HTTP 1.1 Persistent Connections</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/HTTP%20Pipelining.html">HTTP Pipelining</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="01_Overview_of_HTTP/HTTP%20Transactions.html">HTTP Transactions</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/HTTPS%20CONNECT%20Tunneling.html">HTTPS CONNECT Tunneling</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/HTTPS%20Scheme%20and%20Port%20443.html">HTTPS Scheme and Port 443</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/Header%20Syntax%20and%20Continuation.html">Header Syntax and Continuation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="10_Client_Identification_and_Cookies/Identification%20Headers%20and%20Client%20IP.html">Identification Headers and Client IP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="06_Proxies/In-Flight%20URI%20Modification%20and%20Host%20Resolution.html">In-Flight URI Modification and Host Resolution</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/Inbound%20and%20Downstream%20Flow.html">Inbound and Downstream Flow</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="15_Internationalization/Internationalized%20URI%20Encoding.html">Internationalized URI Encoding</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="01_Overview_of_HTTP/MIME%20Media%20Types.html">MIME Media Types</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="05_Web_Servers/MIME%20Typing%20Redirection%20and%20Server%20Logging.html">MIME Typing Redirection and Server Logging</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="06_Proxies/Max-Forwards%20and%20Proxy-Authenticate.html">Max-Forwards and Proxy-Authenticate</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/PUT%20POST%20and%20DELETE%20Methods.html">PUT POST and DELETE Methods</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="02_URLs_and_Resources/Percent%20Encoding%20and%20Unsafe%20Characters.html">Percent Encoding and Unsafe Characters</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Private%20Public%20and%20Hierarchical%20Caches.html">Private Public and Hierarchical Caches</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="01_Overview_of_HTTP/Protocol%20Versions.html">Protocol Versions</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="01_Overview_of_HTTP/Proxies%20Caches%20and%20Gateways.html">Proxies Caches and Gateways</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="06_Proxies/Proxy%20Hierarchies%20and%20Content%20Routing.html">Proxy Hierarchies and Content Routing</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="16_Content_Negotiation_and_Transcoding/Quality%20Values%20and%20Transparent%20Negotiation.html">Quality Values and Transparent Negotiation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="15_Internationalization/RFC%203066%20Language%20Tags%20and%20Accept-Language.html">RFC 3066 Language Tags and Accept-Language</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Range%20and%20206%20Partial%20Content.html">Range and 206 Partial Content</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="02_URLs_and_Resources/Relative%20Reference%20Resolution.html">Relative Reference Resolution</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="05_Web_Servers/Request%20Message%20Parsing.html">Request Message Parsing</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/Request%20and%20Response%20Headers.html">Request and Response Headers</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/SSL%20TLS%20Handshake%20and%20Session%20Keys.html">SSL TLS Handshake and Session Keys</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/Safe%20and%20Idempotent%20Methods.html">Safe and Idempotent Methods</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="11_Basic_Authentication/Security%20Realms%20and%20Protection%20Spaces.html">Security Realms and Protection Spaces</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/Serial%20and%20Parallel%20Connections.html">Serial and Parallel Connections</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/Server%20Certificate%20and%20Hostname%20Validation.html">Server Certificate and Hostname Validation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="10_Client_Identification_and_Cookies/Session%20vs%20Persistent%20Cookies.html">Session vs Persistent Cookies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="10_Client_Identification_and_Cookies/Set-Cookie%20Cookie2%20and%20Scoping.html">Set-Cookie Cookie2 and Scoping</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="05_Web_Servers/Single-Threaded%20vs%20Concurrent%20IO.html">Single-Threaded vs Concurrent IO</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="05_Web_Servers/Socket%20Accept%20and%20Client%20Identification.html">Socket Accept and Client Identification</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="02_URLs_and_Resources/Standard%20URI%20Schemes.html">Standard URI Schemes</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/Start%20Line%20Syntax.html">Start Line Syntax</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/Symmetric%20vs%20Public-Key%20Cryptography.html">Symmetric vs Public-Key Cryptography</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/TCP%20Handshake%20and%20Slow%20Start.html">TCP Handshake and Slow Start</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="01_Overview_of_HTTP/TCP%20IP%20Foundation.html">TCP IP Foundation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/TCP%20Streams%20and%20Sockets.html">TCP Streams and Sockets</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/TIME_WAIT%20and%20Port%20Exhaustion.html">TIME_WAIT and Port Exhaustion</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/TRACE%20OPTIONS%20and%20Extension%20Methods.html">TRACE OPTIONS and Extension Methods</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="01_Overview_of_HTTP/Telnet%20HTTP%20Inspection.html">Telnet HTTP Inspection</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="01_Overview_of_HTTP/Tunnels%20and%20User%20Agents.html">Tunnels and User Agents</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="01_Overview_of_HTTP/URI%20URL%20and%20URN.html">URI URL and URN</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="02_URLs_and_Resources/URL%20Authority%20and%20Credentials.html">URL Authority and Credentials</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="09_Web_Robots/URL%20Canonicalization%20and%20Cycle%20Avoidance.html">URL Canonicalization and Cycle Avoidance</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="02_URLs_and_Resources/URL%20Path%20and%20Parameters.html">URL Path and Parameters</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="02_URLs_and_Resources/URL%20Query%20Strings%20and%20Fragments.html">URL Query Strings and Fragments</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="02_URLs_and_Resources/URL%20Schemes%20and%20Ports.html">URL Schemes and Ports</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Vary%20Header%20and%20Cache%20Keys.html">Vary Header and Cache Keys</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="06_Proxies/Via%20Header%20and%20Loop%20Detection.html">Via Header and Loop Detection</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="11_Basic_Authentication/WWW-Authenticate%20and%20401%20Challenges.html">WWW-Authenticate and 401 Challenges</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/no-store%20no-cache%20and%20must-revalidate.html">no-store no-cache and must-revalidate</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="12_Digest_Authentication/qop%20auth%20vs%20auth-int.html">qop auth vs auth-int</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="09_Web_Robots/robots.txt%20Directives%20and%20Prefix%20Matching.html">robots.txt Directives and Prefix Matching</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-scope-group" data-group-id="scope-description">
+          <summary class="sidebar-scope-title">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-scope-name">description</span>
+            <span class="sidebar-count">(42)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="11_Basic_Authentication/Basic%20Scheme%20and%20Base-64.html">Basic Scheme and Base-64</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Cache%20Benefits%20and%20Topologies.html">Cache Benefits and Topologies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Cache%20Freshness%20and%20Expiration.html">Cache Freshness and Expiration</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Cache%20Processing%20Pipeline.html">Cache Processing Pipeline</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="11_Basic_Authentication/Challenge-Response%20Framework.html">Challenge-Response Framework</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="15_Internationalization/Character%20Sets%20and%20Encodings.html">Character Sets and Encodings</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/Connection%20Header%20and%20Closing.html">Connection Header and Closing</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Controlling%20Cachability.html">Controlling Cachability</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="09_Web_Robots/Crawlers%20and%20Robotic%20HTTP.html">Crawlers and Robotic HTTP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/Cryptographic%20Foundations.html">Cryptographic Foundations</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="12_Digest_Authentication/Digest%20Handshake%20and%20Nonces.html">Digest Handshake and Nonces</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Entity%20Structure%20and%20Sizing.html">Entity Structure and Sizing</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="01_Overview_of_HTTP/HTTP%20Connections%20and%20TCP.html">HTTP Connections and TCP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="10_Client_Identification_and_Cookies/HTTP%20Cookies%20and%20State.html">HTTP Cookies and State</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/HTTP%20Header%20Categories.html">HTTP Header Categories</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/HTTP%20Request%20Methods.html">HTTP Request Methods</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/HTTP%20Status%20Code%20Taxonomy.html">HTTP Status Code Taxonomy</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="08_Gateways_Tunnels_and_Relays/HTTP%20Tunneling%20and%20Relays.html">HTTP Tunneling and Relays</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/HTTPS%20and%20TLS%20Handshake.html">HTTPS and TLS Handshake</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="15_Internationalization/Language%20Tags%20and%20International%20URIs.html">Language Tags and International URIs</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Media%20Types%20and%20Content%20Encoding.html">Media Types and Content Encoding</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/Message%20Flow%20and%20Structure.html">Message Flow and Structure</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="06_Proxies/Message%20Tracing%20and%20Interoperation.html">Message Tracing and Interoperation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="16_Content_Negotiation_and_Transcoding/Negotiation%20Mechanisms.html">Negotiation Mechanisms</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/Parallel%20Persistent%20and%20Pipelined%20Connections.html">Parallel Persistent and Pipelined Connections</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="08_Gateways_Tunnels_and_Relays/Protocol%20and%20Resource%20Gateways.html">Protocol and Resource Gateways</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="06_Proxies/Proxy%20Request%20Semantics.html">Proxy Request Semantics</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="06_Proxies/Proxy%20Roles%20and%20Topologies.html">Proxy Roles and Topologies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="12_Digest_Authentication/Quality%20of%20Protection%20and%20Hardening.html">Quality of Protection and Hardening</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="02_URLs_and_Resources/Relative%20URLs%20and%20Resolution.html">Relative URLs and Resolution</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="05_Web_Servers/Request%20Acceptance%20and%20Parsing.html">Request Acceptance and Parsing</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="05_Web_Servers/Resource%20Mapping%20and%20Response%20Generation.html">Resource Mapping and Response Generation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="09_Web_Robots/Robots%20Exclusion%20Standard.html">Robots Exclusion Standard</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="10_Client_Identification_and_Cookies/Stateless%20Identification%20Techniques.html">Stateless Identification Techniques</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/TCP%20Mechanics%20and%20Performance.html">TCP Mechanics and Performance</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="16_Content_Negotiation_and_Transcoding/Transcoding%20and%20Content%20Adaptation.html">Transcoding and Content Adaptation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="02_URLs_and_Resources/URL%20Encoding%20and%20Schemes.html">URL Encoding and Schemes</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="02_URLs_and_Resources/URL%20Syntax%20and%20Components.html">URL Syntax and Components</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Validators%20Range%20and%20Delta%20Requests.html">Validators Range and Delta Requests</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="01_Overview_of_HTTP/Web%20Architectural%20Components.html">Web Architectural Components</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="01_Overview_of_HTTP/Web%20Clients%20Servers%20and%20Transactions.html">Web Clients Servers and Transactions</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="05_Web_Servers/Web%20Server%20Architectures.html">Web Server Architectures</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-scope-group" data-group-id="scope-explanation">
+          <summary class="sidebar-scope-title">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-scope-name">explanation</span>
+            <span class="sidebar-count">(16)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="11_Basic_Authentication/Basic%20Authentication.html">Basic Authentication</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="07_Caching/Caching.html">Caching</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="10_Client_Identification_and_Cookies/Client%20Identification%20and%20Cookies.html">Client Identification and Cookies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="04_Connection_Management/Connection%20Management.html">Connection Management</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="16_Content_Negotiation_and_Transcoding/Content%20Negotiation%20and%20Transcoding.html">Content Negotiation and Transcoding</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="12_Digest_Authentication/Digest%20Authentication.html">Digest Authentication</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="14_Entities_and_Encodings/Entities%20and%20Encodings.html">Entities and Encodings</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="08_Gateways_Tunnels_and_Relays/Gateways%20Tunnels%20and%20Relays.html">Gateways Tunnels and Relays</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="03_HTTP_Messages/HTTP%20Messages.html">HTTP Messages</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="15_Internationalization/Internationalization.html">Internationalization</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="01_Overview_of_HTTP/Overview%20of%20HTTP.html">Overview of HTTP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="06_Proxies/Proxies.html">Proxies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="13_Secure_HTTP/Secure%20HTTP.html">Secure HTTP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="02_URLs_and_Resources/URLs%20and%20Resources.html">URLs and Resources</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="09_Web_Robots/Web%20Robots.html">Web Robots</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="05_Web_Servers/Web%20Servers.html">Web Servers</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+      </div>
+      
+    </aside>
+    <script>
+      (function () {
+        try {
+          const STORAGE_KEY = "qst_sidebar_open_groups";
+          const saved = sessionStorage.getItem(STORAGE_KEY);
+          const openGroups = new Set(saved ? JSON.parse(saved) : []);
+
+          document.querySelectorAll(".sidebar details[data-group-id]").forEach((el) => {
+            const id = el.dataset.groupId;
+            if (openGroups.has(id)) {
+              el.open = true;
+            }
+            el.addEventListener("toggle", () => {
+              if (el.open) {
+                openGroups.add(id);
+              } else {
+                openGroups.delete(id);
+              }
+              try {
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(openGroups)));
+              } catch (_) {}
+            });
+          });
+        } catch (_) {}
+      })();
+    </script>
+    <div class="content">
+<header class="home-header">
+  <h1>HTTP The Definitive Guide</h1>
+  
+  <p class="home-description">Core HTTP/1.x protocol, web architecture, authentication, TLS security, entities, and content negotiation knowledge graph derived from HTTP: The Definitive Guide (Parts I-IV).</p>
+  
+</header>
+
+
+<section class="syllabus-section">
+  <h2 class="syllabus-main-title">Curriculum & Syllabus</h2>
+  
+  <div class="syllabus-scope-group">
+    <h3 class="syllabus-scope-title">explanation <span class="syllabus-count">(16)</span></h3>
+    <table class="syllabus-table">
+      <thead>
+        <tr>
+          <th scope="col" class="syllabus-col-guide">Guide</th>
+          <th scope="col" class="syllabus-col-prereqs">Prerequisites</th>
+          <th scope="col" class="syllabus-col-tags">Tags</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="11_Basic_Authentication/Basic%20Authentication.html" class="syllabus-guide-link">Basic Authentication</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/HTTP%20Messages.html" class="syllabus-prereq-link">HTTP Messages</a>, <a href="10_Client_Identification_and_Cookies/Client%20Identification%20and%20Cookies.html" class="syllabus-prereq-link">Client Identification and Cookies</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">authentication</span>, <span class="syllabus-tag">basic-auth</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/Caching.html" class="syllabus-guide-link">Caching</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="06_Proxies/Proxies.html" class="syllabus-prereq-link">Proxies</a>, <a href="03_HTTP_Messages/HTTP%20Messages.html" class="syllabus-prereq-link">HTTP Messages</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="10_Client_Identification_and_Cookies/Client%20Identification%20and%20Cookies.html" class="syllabus-guide-link">Client Identification and Cookies</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/HTTP%20Messages.html" class="syllabus-prereq-link">HTTP Messages</a>, <a href="07_Caching/Caching.html" class="syllabus-prereq-link">Caching</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">identification</span>, <span class="syllabus-tag">cookies</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/Connection%20Management.html" class="syllabus-guide-link">Connection Management</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/HTTP%20Messages.html" class="syllabus-prereq-link">HTTP Messages</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">chapter-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="16_Content_Negotiation_and_Transcoding/Content%20Negotiation%20and%20Transcoding.html" class="syllabus-guide-link">Content Negotiation and Transcoding</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="15_Internationalization/Internationalization.html" class="syllabus-prereq-link">Internationalization</a>, <a href="14_Entities_and_Encodings/Entities%20and%20Encodings.html" class="syllabus-prereq-link">Entities and Encodings</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">content-negotiation</span>, <span class="syllabus-tag">transcoding</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="12_Digest_Authentication/Digest%20Authentication.html" class="syllabus-guide-link">Digest Authentication</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="11_Basic_Authentication/Basic%20Authentication.html" class="syllabus-prereq-link">Basic Authentication</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">digest-auth</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="14_Entities_and_Encodings/Entities%20and%20Encodings.html" class="syllabus-guide-link">Entities and Encodings</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/HTTP%20Messages.html" class="syllabus-prereq-link">HTTP Messages</a>, <a href="07_Caching/Caching.html" class="syllabus-prereq-link">Caching</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">entities</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="08_Gateways_Tunnels_and_Relays/Gateways%20Tunnels%20and%20Relays.html" class="syllabus-guide-link">Gateways Tunnels and Relays</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="06_Proxies/Proxies.html" class="syllabus-prereq-link">Proxies</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">gateways</span>, <span class="syllabus-tag">tunnels</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/HTTP%20Messages.html" class="syllabus-guide-link">HTTP Messages</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/Overview%20of%20HTTP.html" class="syllabus-prereq-link">Overview of HTTP</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">chapter-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="15_Internationalization/Internationalization.html" class="syllabus-guide-link">Internationalization</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="14_Entities_and_Encodings/Entities%20and%20Encodings.html" class="syllabus-prereq-link">Entities and Encodings</a>, <a href="02_URLs_and_Resources/URLs%20and%20Resources.html" class="syllabus-prereq-link">URLs and Resources</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">i18n</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="01_Overview_of_HTTP/Overview%20of%20HTTP.html" class="syllabus-guide-link">Overview of HTTP</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-empty">–</span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">overview</span>, <span class="syllabus-tag">chapter-1</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="06_Proxies/Proxies.html" class="syllabus-guide-link">Proxies</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/Overview%20of%20HTTP.html" class="syllabus-prereq-link">Overview of HTTP</a>, <a href="05_Web_Servers/Web%20Servers.html" class="syllabus-prereq-link">Web Servers</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="13_Secure_HTTP/Secure%20HTTP.html" class="syllabus-guide-link">Secure HTTP</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="12_Digest_Authentication/Digest%20Authentication.html" class="syllabus-prereq-link">Digest Authentication</a>, <a href="08_Gateways_Tunnels_and_Relays/Gateways%20Tunnels%20and%20Relays.html" class="syllabus-prereq-link">Gateways Tunnels and Relays</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">https</span>, <span class="syllabus-tag">security</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="02_URLs_and_Resources/URLs%20and%20Resources.html" class="syllabus-guide-link">URLs and Resources</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/Overview%20of%20HTTP.html" class="syllabus-prereq-link">Overview of HTTP</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">chapter-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="09_Web_Robots/Web%20Robots.html" class="syllabus-guide-link">Web Robots</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/URLs%20and%20Resources.html" class="syllabus-prereq-link">URLs and Resources</a>, <a href="03_HTTP_Messages/HTTP%20Messages.html" class="syllabus-prereq-link">HTTP Messages</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">robots</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="05_Web_Servers/Web%20Servers.html" class="syllabus-guide-link">Web Servers</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/Overview%20of%20HTTP.html" class="syllabus-prereq-link">Overview of HTTP</a>, <a href="03_HTTP_Messages/HTTP%20Messages.html" class="syllabus-prereq-link">HTTP Messages</a>, <a href="04_Connection_Management/Connection%20Management.html" class="syllabus-prereq-link">Connection Management</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">web-servers</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="syllabus-scope-group">
+    <h3 class="syllabus-scope-title">description <span class="syllabus-count">(42)</span></h3>
+    <table class="syllabus-table">
+      <thead>
+        <tr>
+          <th scope="col" class="syllabus-col-guide">Guide</th>
+          <th scope="col" class="syllabus-col-prereqs">Prerequisites</th>
+          <th scope="col" class="syllabus-col-tags">Tags</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="11_Basic_Authentication/Basic%20Scheme%20and%20Base-64.html" class="syllabus-guide-link">Basic Scheme and Base-64</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="11_Basic_Authentication/Challenge-Response%20Framework.html" class="syllabus-prereq-link">Challenge-Response Framework</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">authentication</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/Cache%20Benefits%20and%20Topologies.html" class="syllabus-guide-link">Cache Benefits and Topologies</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="06_Proxies/Proxy%20Roles%20and%20Topologies.html" class="syllabus-prereq-link">Proxy Roles and Topologies</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/Cache%20Freshness%20and%20Expiration.html" class="syllabus-guide-link">Cache Freshness and Expiration</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="07_Caching/Cache%20Processing%20Pipeline.html" class="syllabus-prereq-link">Cache Processing Pipeline</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/Cache%20Processing%20Pipeline.html" class="syllabus-guide-link">Cache Processing Pipeline</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="07_Caching/Cache%20Benefits%20and%20Topologies.html" class="syllabus-prereq-link">Cache Benefits and Topologies</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="11_Basic_Authentication/Challenge-Response%20Framework.html" class="syllabus-guide-link">Challenge-Response Framework</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/HTTP%20Status%20Code%20Taxonomy.html" class="syllabus-prereq-link">HTTP Status Code Taxonomy</a>, <a href="06_Proxies/Message%20Tracing%20and%20Interoperation.html" class="syllabus-prereq-link">Message Tracing and Interoperation</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">authentication</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="15_Internationalization/Character%20Sets%20and%20Encodings.html" class="syllabus-guide-link">Character Sets and Encodings</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="14_Entities_and_Encodings/Media%20Types%20and%20Content%20Encoding.html" class="syllabus-prereq-link">Media Types and Content Encoding</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">i18n</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/Connection%20Header%20and%20Closing.html" class="syllabus-guide-link">Connection Header and Closing</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/Parallel%20Persistent%20and%20Pipelined%20Connections.html" class="syllabus-prereq-link">Parallel Persistent and Pipelined Connections</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/Controlling%20Cachability.html" class="syllabus-guide-link">Controlling Cachability</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="07_Caching/Cache%20Freshness%20and%20Expiration.html" class="syllabus-prereq-link">Cache Freshness and Expiration</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="09_Web_Robots/Crawlers%20and%20Robotic%20HTTP.html" class="syllabus-guide-link">Crawlers and Robotic HTTP</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/Relative%20URLs%20and%20Resolution.html" class="syllabus-prereq-link">Relative URLs and Resolution</a>, <a href="07_Caching/Cache%20Freshness%20and%20Expiration.html" class="syllabus-prereq-link">Cache Freshness and Expiration</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">robots</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="13_Secure_HTTP/Cryptographic%20Foundations.html" class="syllabus-guide-link">Cryptographic Foundations</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/TCP%20Mechanics%20and%20Performance.html" class="syllabus-prereq-link">TCP Mechanics and Performance</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">security</span>, <span class="syllabus-tag">cryptography</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="12_Digest_Authentication/Digest%20Handshake%20and%20Nonces.html" class="syllabus-guide-link">Digest Handshake and Nonces</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="11_Basic_Authentication/Challenge-Response%20Framework.html" class="syllabus-prereq-link">Challenge-Response Framework</a>, <a href="11_Basic_Authentication/Basic%20Scheme%20and%20Base-64.html" class="syllabus-prereq-link">Basic Scheme and Base-64</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">digest-auth</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="14_Entities_and_Encodings/Entity%20Structure%20and%20Sizing.html" class="syllabus-guide-link">Entity Structure and Sizing</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Message%20Flow%20and%20Structure.html" class="syllabus-prereq-link">Message Flow and Structure</a>, <a href="04_Connection_Management/Connection%20Header%20and%20Closing.html" class="syllabus-prereq-link">Connection Header and Closing</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">entities</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="01_Overview_of_HTTP/HTTP%20Connections%20and%20TCP.html" class="syllabus-guide-link">HTTP Connections and TCP</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-empty">–</span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">overview</span>, <span class="syllabus-tag">tcp-ip</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="10_Client_Identification_and_Cookies/HTTP%20Cookies%20and%20State.html" class="syllabus-guide-link">HTTP Cookies and State</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="10_Client_Identification_and_Cookies/Stateless%20Identification%20Techniques.html" class="syllabus-prereq-link">Stateless Identification Techniques</a>, <a href="07_Caching/Controlling%20Cachability.html" class="syllabus-prereq-link">Controlling Cachability</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">cookies</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/HTTP%20Header%20Categories.html" class="syllabus-guide-link">HTTP Header Categories</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Message%20Flow%20and%20Structure.html" class="syllabus-prereq-link">Message Flow and Structure</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">headers</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/HTTP%20Request%20Methods.html" class="syllabus-guide-link">HTTP Request Methods</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Message%20Flow%20and%20Structure.html" class="syllabus-prereq-link">Message Flow and Structure</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">methods</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/HTTP%20Status%20Code%20Taxonomy.html" class="syllabus-guide-link">HTTP Status Code Taxonomy</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Message%20Flow%20and%20Structure.html" class="syllabus-prereq-link">Message Flow and Structure</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">status-codes</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="08_Gateways_Tunnels_and_Relays/HTTP%20Tunneling%20and%20Relays.html" class="syllabus-guide-link">HTTP Tunneling and Relays</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/Connection%20Header%20and%20Closing.html" class="syllabus-prereq-link">Connection Header and Closing</a>, <a href="06_Proxies/Message%20Tracing%20and%20Interoperation.html" class="syllabus-prereq-link">Message Tracing and Interoperation</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">tunnels</span>, <span class="syllabus-tag">relays</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="13_Secure_HTTP/HTTPS%20and%20TLS%20Handshake.html" class="syllabus-guide-link">HTTPS and TLS Handshake</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="13_Secure_HTTP/Cryptographic%20Foundations.html" class="syllabus-prereq-link">Cryptographic Foundations</a>, <a href="08_Gateways_Tunnels_and_Relays/HTTP%20Tunneling%20and%20Relays.html" class="syllabus-prereq-link">HTTP Tunneling and Relays</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">https</span>, <span class="syllabus-tag">tls</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="15_Internationalization/Language%20Tags%20and%20International%20URIs.html" class="syllabus-guide-link">Language Tags and International URIs</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="15_Internationalization/Character%20Sets%20and%20Encodings.html" class="syllabus-prereq-link">Character Sets and Encodings</a>, <a href="02_URLs_and_Resources/URL%20Encoding%20and%20Schemes.html" class="syllabus-prereq-link">URL Encoding and Schemes</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">i18n</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="14_Entities_and_Encodings/Media%20Types%20and%20Content%20Encoding.html" class="syllabus-guide-link">Media Types and Content Encoding</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="14_Entities_and_Encodings/Entity%20Structure%20and%20Sizing.html" class="syllabus-prereq-link">Entity Structure and Sizing</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">entities</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/Message%20Flow%20and%20Structure.html" class="syllabus-guide-link">Message Flow and Structure</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/Web%20Clients%20Servers%20and%20Transactions.html" class="syllabus-prereq-link">Web Clients Servers and Transactions</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="06_Proxies/Message%20Tracing%20and%20Interoperation.html" class="syllabus-guide-link">Message Tracing and Interoperation</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/HTTP%20Header%20Categories.html" class="syllabus-prereq-link">HTTP Header Categories</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="16_Content_Negotiation_and_Transcoding/Negotiation%20Mechanisms.html" class="syllabus-guide-link">Negotiation Mechanisms</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="15_Internationalization/Language%20Tags%20and%20International%20URIs.html" class="syllabus-prereq-link">Language Tags and International URIs</a>, <a href="07_Caching/Controlling%20Cachability.html" class="syllabus-prereq-link">Controlling Cachability</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">content-negotiation</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/Parallel%20Persistent%20and%20Pipelined%20Connections.html" class="syllabus-guide-link">Parallel Persistent and Pipelined Connections</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/TCP%20Mechanics%20and%20Performance.html" class="syllabus-prereq-link">TCP Mechanics and Performance</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">performance</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="08_Gateways_Tunnels_and_Relays/Protocol%20and%20Resource%20Gateways.html" class="syllabus-guide-link">Protocol and Resource Gateways</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="06_Proxies/Proxy%20Request%20Semantics.html" class="syllabus-prereq-link">Proxy Request Semantics</a>, <a href="05_Web_Servers/Web%20Server%20Architectures.html" class="syllabus-prereq-link">Web Server Architectures</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">gateways</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="06_Proxies/Proxy%20Request%20Semantics.html" class="syllabus-guide-link">Proxy Request Semantics</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="05_Web_Servers/Request%20Acceptance%20and%20Parsing.html" class="syllabus-prereq-link">Request Acceptance and Parsing</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="06_Proxies/Proxy%20Roles%20and%20Topologies.html" class="syllabus-guide-link">Proxy Roles and Topologies</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/Web%20Architectural%20Components.html" class="syllabus-prereq-link">Web Architectural Components</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="12_Digest_Authentication/Quality%20of%20Protection%20and%20Hardening.html" class="syllabus-guide-link">Quality of Protection and Hardening</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="12_Digest_Authentication/Digest%20Handshake%20and%20Nonces.html" class="syllabus-prereq-link">Digest Handshake and Nonces</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">digest-auth</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="02_URLs_and_Resources/Relative%20URLs%20and%20Resolution.html" class="syllabus-guide-link">Relative URLs and Resolution</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/URL%20Syntax%20and%20Components.html" class="syllabus-prereq-link">URL Syntax and Components</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">relative-urls</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="05_Web_Servers/Request%20Acceptance%20and%20Parsing.html" class="syllabus-guide-link">Request Acceptance and Parsing</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/TCP%20Mechanics%20and%20Performance.html" class="syllabus-prereq-link">TCP Mechanics and Performance</a>, <a href="03_HTTP_Messages/Message%20Flow%20and%20Structure.html" class="syllabus-prereq-link">Message Flow and Structure</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">web-servers</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="05_Web_Servers/Resource%20Mapping%20and%20Response%20Generation.html" class="syllabus-guide-link">Resource Mapping and Response Generation</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/URL%20Syntax%20and%20Components.html" class="syllabus-prereq-link">URL Syntax and Components</a>, <a href="03_HTTP_Messages/HTTP%20Status%20Code%20Taxonomy.html" class="syllabus-prereq-link">HTTP Status Code Taxonomy</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">web-servers</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="09_Web_Robots/Robots%20Exclusion%20Standard.html" class="syllabus-guide-link">Robots Exclusion Standard</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="09_Web_Robots/Crawlers%20and%20Robotic%20HTTP.html" class="syllabus-prereq-link">Crawlers and Robotic HTTP</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">robots</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="10_Client_Identification_and_Cookies/Stateless%20Identification%20Techniques.html" class="syllabus-guide-link">Stateless Identification Techniques</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/HTTP%20Header%20Categories.html" class="syllabus-prereq-link">HTTP Header Categories</a>, <a href="02_URLs_and_Resources/URL%20Syntax%20and%20Components.html" class="syllabus-prereq-link">URL Syntax and Components</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">identification</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/TCP%20Mechanics%20and%20Performance.html" class="syllabus-guide-link">TCP Mechanics and Performance</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/HTTP%20Connections%20and%20TCP.html" class="syllabus-prereq-link">HTTP Connections and TCP</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">tcp</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="16_Content_Negotiation_and_Transcoding/Transcoding%20and%20Content%20Adaptation.html" class="syllabus-guide-link">Transcoding and Content Adaptation</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="16_Content_Negotiation_and_Transcoding/Negotiation%20Mechanisms.html" class="syllabus-prereq-link">Negotiation Mechanisms</a>, <a href="06_Proxies/Proxy%20Roles%20and%20Topologies.html" class="syllabus-prereq-link">Proxy Roles and Topologies</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">transcoding</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="02_URLs_and_Resources/URL%20Encoding%20and%20Schemes.html" class="syllabus-guide-link">URL Encoding and Schemes</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/URL%20Syntax%20and%20Components.html" class="syllabus-prereq-link">URL Syntax and Components</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">encoding</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="02_URLs_and_Resources/URL%20Syntax%20and%20Components.html" class="syllabus-guide-link">URL Syntax and Components</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/Web%20Clients%20Servers%20and%20Transactions.html" class="syllabus-prereq-link">Web Clients Servers and Transactions</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">urls</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="14_Entities_and_Encodings/Validators%20Range%20and%20Delta%20Requests.html" class="syllabus-guide-link">Validators Range and Delta Requests</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="14_Entities_and_Encodings/Media%20Types%20and%20Content%20Encoding.html" class="syllabus-prereq-link">Media Types and Content Encoding</a>, <a href="07_Caching/Cache%20Freshness%20and%20Expiration.html" class="syllabus-prereq-link">Cache Freshness and Expiration</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">entities</span>, <span class="syllabus-tag">range</span>, <span class="syllabus-tag">delta-encoding</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="01_Overview_of_HTTP/Web%20Architectural%20Components.html" class="syllabus-guide-link">Web Architectural Components</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/Web%20Clients%20Servers%20and%20Transactions.html" class="syllabus-prereq-link">Web Clients Servers and Transactions</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">overview</span>, <span class="syllabus-tag">architecture</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="01_Overview_of_HTTP/Web%20Clients%20Servers%20and%20Transactions.html" class="syllabus-guide-link">Web Clients Servers and Transactions</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-empty">–</span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">overview</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="05_Web_Servers/Web%20Server%20Architectures.html" class="syllabus-guide-link">Web Server Architectures</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/Parallel%20Persistent%20and%20Pipelined%20Connections.html" class="syllabus-prereq-link">Parallel Persistent and Pipelined Connections</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">web-servers</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="syllabus-scope-group">
+    <h3 class="syllabus-scope-title">definition <span class="syllabus-count">(102)</span></h3>
+    <table class="syllabus-table">
+      <thead>
+        <tr>
+          <th scope="col" class="syllabus-col-guide">Guide</th>
+          <th scope="col" class="syllabus-col-prereqs">Prerequisites</th>
+          <th scope="col" class="syllabus-col-tags">Tags</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/1xx%20Informational%20and%20100%20Continue.html" class="syllabus-guide-link">1xx Informational and 100 Continue</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Start%20Line%20Syntax.html" class="syllabus-prereq-link">Start Line Syntax</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">status-codes</span>, <span class="syllabus-tag">1xx</span>, <span class="syllabus-tag">appendix-b</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/2xx%20Success%20Status%20Codes.html" class="syllabus-guide-link">2xx Success Status Codes</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Start%20Line%20Syntax.html" class="syllabus-prereq-link">Start Line Syntax</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">status-codes</span>, <span class="syllabus-tag">2xx</span>, <span class="syllabus-tag">appendix-b</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/3xx%20Redirection%20Status%20Codes.html" class="syllabus-guide-link">3xx Redirection Status Codes</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Start%20Line%20Syntax.html" class="syllabus-prereq-link">Start Line Syntax</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">status-codes</span>, <span class="syllabus-tag">3xx</span>, <span class="syllabus-tag">appendix-b</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/4xx%20Client%20Error%20Status%20Codes.html" class="syllabus-guide-link">4xx Client Error Status Codes</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Start%20Line%20Syntax.html" class="syllabus-prereq-link">Start Line Syntax</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">status-codes</span>, <span class="syllabus-tag">4xx</span>, <span class="syllabus-tag">appendix-b</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/5xx%20Server%20Error%20Status%20Codes.html" class="syllabus-guide-link">5xx Server Error Status Codes</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Start%20Line%20Syntax.html" class="syllabus-prereq-link">Start Line Syntax</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">status-codes</span>, <span class="syllabus-tag">5xx</span>, <span class="syllabus-tag">appendix-b</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="12_Digest_Authentication/Authentication-Info%20and%20Mutual%20Auth.html" class="syllabus-guide-link">Authentication-Info and Mutual Auth</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="12_Digest_Authentication/qop%20auth%20vs%20auth-int.html" class="syllabus-prereq-link">qop auth vs auth-int</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">digest-auth</span>, <span class="syllabus-tag">security</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="02_URLs_and_Resources/Base%20URLs.html" class="syllabus-guide-link">Base URLs</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/URL%20Path%20and%20Parameters.html" class="syllabus-prereq-link">URL Path and Parameters</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">relative-urls</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="11_Basic_Authentication/Base-64%20Credential%20Encoding.html" class="syllabus-guide-link">Base-64 Credential Encoding</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="11_Basic_Authentication/Security%20Realms%20and%20Protection%20Spaces.html" class="syllabus-prereq-link">Security Realms and Protection Spaces</a>, <a href="03_HTTP_Messages/Header%20Syntax%20and%20Continuation.html" class="syllabus-prereq-link">Header Syntax and Continuation</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">authentication</span>, <span class="syllabus-tag">base64</span>, <span class="syllabus-tag">encoding</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="11_Basic_Authentication/Basic%20Auth%20Security%20Flaws.html" class="syllabus-guide-link">Basic Auth Security Flaws</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="11_Basic_Authentication/Base-64%20Credential%20Encoding.html" class="syllabus-prereq-link">Base-64 Credential Encoding</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">authentication</span>, <span class="syllabus-tag">security</span>, <span class="syllabus-tag">basic-auth</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="08_Gateways_Tunnels_and_Relays/Blind%20Relays%20and%20Connection%20Pitfalls.html" class="syllabus-guide-link">Blind Relays and Connection Pitfalls</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/HTTP%201.0%20Keep-Alive%20and%20Proxy-Connection.html" class="syllabus-prereq-link">HTTP 1.0 Keep-Alive and Proxy-Connection</a>, <a href="04_Connection_Management/Connection%20Hop-by-Hop%20Header.html" class="syllabus-prereq-link">Connection Hop-by-Hop Header</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">relays</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="08_Gateways_Tunnels_and_Relays/CGI%20and%20Application%20Server%20Gateways.html" class="syllabus-guide-link">CGI and Application Server Gateways</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="05_Web_Servers/Docroots%20and%20Virtual%20Host%20Mapping.html" class="syllabus-prereq-link">Docroots and Virtual Host Mapping</a>, <a href="08_Gateways_Tunnels_and_Relays/Client-Side%20and%20Server-Side%20Protocol%20Gateways.html" class="syllabus-prereq-link">Client-Side and Server-Side Protocol Gateways</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">gateways</span>, <span class="syllabus-tag">cgi</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="08_Gateways_Tunnels_and_Relays/CONNECT%20Method%20and%20SSL%20Tunneling.html" class="syllabus-guide-link">CONNECT Method and SSL Tunneling</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/Tunnels%20and%20User%20Agents.html" class="syllabus-prereq-link">Tunnels and User Agents</a>, <a href="06_Proxies/Max-Forwards%20and%20Proxy-Authenticate.html" class="syllabus-prereq-link">Max-Forwards and Proxy-Authenticate</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">tunnels</span>, <span class="syllabus-tag">connect</span>, <span class="syllabus-tag">security</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/Cache%20Hits%20Misses%20and%20Revalidation.html" class="syllabus-guide-link">Cache Hits Misses and Revalidation</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/HTTP%20Transactions.html" class="syllabus-prereq-link">HTTP Transactions</a>, <a href="06_Proxies/Forward%20Reverse%20and%20Intercepting%20Proxies.html" class="syllabus-prereq-link">Forward Reverse and Intercepting Proxies</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">performance</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/Cache%20Processing%20and%20Age%20Calculation.html" class="syllabus-guide-link">Cache Processing and Age Calculation</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="07_Caching/Cache%20Hits%20Misses%20and%20Revalidation.html" class="syllabus-prereq-link">Cache Hits Misses and Revalidation</a>, <a href="03_HTTP_Messages/General%20and%20Entity%20Headers.html" class="syllabus-prereq-link">General and Entity Headers</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">algorithms</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/Cache-Control%20Request%20Directives.html" class="syllabus-guide-link">Cache-Control Request Directives</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="07_Caching/no-store%20no-cache%20and%20must-revalidate.html" class="syllabus-prereq-link">no-store no-cache and must-revalidate</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="15_Internationalization/Character%20Sets%20Accept-Charset%20and%20UTF-8.html" class="syllabus-guide-link">Character Sets Accept-Charset and UTF-8</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="14_Entities_and_Encodings/Content-Type%20and%20Multipart%20Bodies.html" class="syllabus-prereq-link">Content-Type and Multipart Bodies</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">i18n</span>, <span class="syllabus-tag">charset</span>, <span class="syllabus-tag">utf8</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="14_Entities_and_Encodings/Chunked%20Transfer%20Encoding.html" class="syllabus-guide-link">Chunked Transfer Encoding</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="14_Entities_and_Encodings/Entity%20Framing%20Content-Length%20and%20Content-MD5.html" class="syllabus-prereq-link">Entity Framing Content-Length and Content-MD5</a>, <a href="04_Connection_Management/HTTP%201.1%20Persistent%20Connections.html" class="syllabus-prereq-link">HTTP 1.1 Persistent Connections</a>, <a href="04_Connection_Management/Connection%20Hop-by-Hop%20Header.html" class="syllabus-prereq-link">Connection Hop-by-Hop Header</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">entities</span>, <span class="syllabus-tag">chunked</span>, <span class="syllabus-tag">transfer-encoding</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="06_Proxies/Client%20Proxy%20Config%20PAC%20and%20WPAD.html" class="syllabus-guide-link">Client Proxy Config PAC and WPAD</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="06_Proxies/Forward%20Reverse%20and%20Intercepting%20Proxies.html" class="syllabus-prereq-link">Forward Reverse and Intercepting Proxies</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">configuration</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="16_Content_Negotiation_and_Transcoding/Client-Driven%20vs%20Server-Driven%20Negotiation.html" class="syllabus-guide-link">Client-Driven vs Server-Driven Negotiation</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="15_Internationalization/RFC%203066%20Language%20Tags%20and%20Accept-Language.html" class="syllabus-prereq-link">RFC 3066 Language Tags and Accept-Language</a>, <a href="15_Internationalization/Character%20Sets%20Accept-Charset%20and%20UTF-8.html" class="syllabus-prereq-link">Character Sets Accept-Charset and UTF-8</a>, <a href="03_HTTP_Messages/3xx%20Redirection%20Status%20Codes.html" class="syllabus-prereq-link">3xx Redirection Status Codes</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">content-negotiation</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="08_Gateways_Tunnels_and_Relays/Client-Side%20and%20Server-Side%20Protocol%20Gateways.html" class="syllabus-guide-link">Client-Side and Server-Side Protocol Gateways</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/Proxies%20Caches%20and%20Gateways.html" class="syllabus-prereq-link">Proxies Caches and Gateways</a>, <a href="06_Proxies/Via%20Header%20and%20Loop%20Detection.html" class="syllabus-prereq-link">Via Header and Loop Detection</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">gateways</span>, <span class="syllabus-tag">architecture</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/Conditional%20GET%20Validation.html" class="syllabus-guide-link">Conditional GET Validation</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="07_Caching/Cache%20Hits%20Misses%20and%20Revalidation.html" class="syllabus-prereq-link">Cache Hits Misses and Revalidation</a>, <a href="03_HTTP_Messages/2xx%20Success%20Status%20Codes.html" class="syllabus-prereq-link">2xx Success Status Codes</a>, <a href="03_HTTP_Messages/3xx%20Redirection%20Status%20Codes.html" class="syllabus-prereq-link">3xx Redirection Status Codes</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">revalidation</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/Connection%20Hop-by-Hop%20Header.html" class="syllabus-guide-link">Connection Hop-by-Hop Header</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/HTTP%201.1%20Persistent%20Connections.html" class="syllabus-prereq-link">HTTP 1.1 Persistent Connections</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">hop-by-hop</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="14_Entities_and_Encodings/Content-Encoding%20gzip%20and%20deflate.html" class="syllabus-guide-link">Content-Encoding gzip and deflate</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="14_Entities_and_Encodings/Content-Type%20and%20Multipart%20Bodies.html" class="syllabus-prereq-link">Content-Type and Multipart Bodies</a>, <a href="14_Entities_and_Encodings/Chunked%20Transfer%20Encoding.html" class="syllabus-prereq-link">Chunked Transfer Encoding</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">entities</span>, <span class="syllabus-tag">compression</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="14_Entities_and_Encodings/Content-Type%20and%20Multipart%20Bodies.html" class="syllabus-guide-link">Content-Type and Multipart Bodies</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/MIME%20Media%20Types.html" class="syllabus-prereq-link">MIME Media Types</a>, <a href="14_Entities_and_Encodings/Entity%20Framing%20Content-Length%20and%20Content-MD5.html" class="syllabus-prereq-link">Entity Framing Content-Length and Content-MD5</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">entities</span>, <span class="syllabus-tag">mime</span>, <span class="syllabus-tag">multipart</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="10_Client_Identification_and_Cookies/Cookies%20Caching%20and%20Privacy.html" class="syllabus-guide-link">Cookies Caching and Privacy</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="10_Client_Identification_and_Cookies/Set-Cookie%20Cookie2%20and%20Scoping.html" class="syllabus-prereq-link">Set-Cookie Cookie2 and Scoping</a>, <a href="07_Caching/Vary%20Header%20and%20Cache%20Keys.html" class="syllabus-prereq-link">Vary Header and Cache Keys</a>, <a href="07_Caching/no-store%20no-cache%20and%20must-revalidate.html" class="syllabus-prereq-link">no-store no-cache and must-revalidate</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">cookies</span>, <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">privacy</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="09_Web_Robots/Crawler%20Request%20Headers%20and%20Etiquette.html" class="syllabus-guide-link">Crawler Request Headers and Etiquette</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Request%20and%20Response%20Headers.html" class="syllabus-prereq-link">Request and Response Headers</a>, <a href="07_Caching/Conditional%20GET%20Validation.html" class="syllabus-prereq-link">Conditional GET Validation</a>, <a href="05_Web_Servers/Docroots%20and%20Virtual%20Host%20Mapping.html" class="syllabus-prereq-link">Docroots and Virtual Host Mapping</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">robots</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">etiquette</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="12_Digest_Authentication/Cryptographic%20Nonces%20and%20Replay%20Prevention.html" class="syllabus-guide-link">Cryptographic Nonces and Replay Prevention</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="11_Basic_Authentication/WWW-Authenticate%20and%20401%20Challenges.html" class="syllabus-prereq-link">WWW-Authenticate and 401 Challenges</a>, <a href="11_Basic_Authentication/Basic%20Auth%20Security%20Flaws.html" class="syllabus-prereq-link">Basic Auth Security Flaws</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">digest-auth</span>, <span class="syllabus-tag">cryptography</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/Delayed%20Acks%20and%20Nagle%20Algorithm.html" class="syllabus-guide-link">Delayed Acks and Nagle Algorithm</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/TCP%20Handshake%20and%20Slow%20Start.html" class="syllabus-prereq-link">TCP Handshake and Slow Start</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">tcp</span>, <span class="syllabus-tag">nagle</span>, <span class="syllabus-tag">performance</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="14_Entities_and_Encodings/Delta%20Encoding%20and%20Instance%20Manipulation.html" class="syllabus-guide-link">Delta Encoding and Instance Manipulation</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="14_Entities_and_Encodings/Range%20and%20206%20Partial%20Content.html" class="syllabus-prereq-link">Range and 206 Partial Content</a>, <a href="14_Entities_and_Encodings/Content-Encoding%20gzip%20and%20deflate.html" class="syllabus-prereq-link">Content-Encoding gzip and deflate</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">entities</span>, <span class="syllabus-tag">delta-encoding</span>, <span class="syllabus-tag">performance</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="12_Digest_Authentication/Digest%20A1%20A2%20and%20KD%20Calculations.html" class="syllabus-guide-link">Digest A1 A2 and KD Calculations</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="12_Digest_Authentication/Cryptographic%20Nonces%20and%20Replay%20Prevention.html" class="syllabus-prereq-link">Cryptographic Nonces and Replay Prevention</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">digest-auth</span>, <span class="syllabus-tag">algorithms</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="13_Secure_HTTP/Digital%20Signatures%20and%20X.509%20Certificates.html" class="syllabus-guide-link">Digital Signatures and X.509 Certificates</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="13_Secure_HTTP/Symmetric%20vs%20Public-Key%20Cryptography.html" class="syllabus-prereq-link">Symmetric vs Public-Key Cryptography</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">security</span>, <span class="syllabus-tag">pki</span>, <span class="syllabus-tag">x509</span>, <span class="syllabus-tag">https</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="05_Web_Servers/Docroots%20and%20Virtual%20Host%20Mapping.html" class="syllabus-guide-link">Docroots and Virtual Host Mapping</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/URL%20Path%20and%20Parameters.html" class="syllabus-prereq-link">URL Path and Parameters</a>, <a href="05_Web_Servers/Request%20Message%20Parsing.html" class="syllabus-prereq-link">Request Message Parsing</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">web-servers</span>, <span class="syllabus-tag">resources</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/Entity%20Body%20Framing.html" class="syllabus-guide-link">Entity Body Framing</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Header%20Syntax%20and%20Continuation.html" class="syllabus-prereq-link">Header Syntax and Continuation</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">entities</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="14_Entities_and_Encodings/Entity%20Framing%20Content-Length%20and%20Content-MD5.html" class="syllabus-guide-link">Entity Framing Content-Length and Content-MD5</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Entity%20Body%20Framing.html" class="syllabus-prereq-link">Entity Body Framing</a>, <a href="03_HTTP_Messages/General%20and%20Entity%20Headers.html" class="syllabus-prereq-link">General and Entity Headers</a>, <a href="11_Basic_Authentication/Base-64%20Credential%20Encoding.html" class="syllabus-prereq-link">Base-64 Credential Encoding</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">entities</span>, <span class="syllabus-tag">framing</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="05_Web_Servers/Event-Driven%20and%20Multiplexed%20IO.html" class="syllabus-guide-link">Event-Driven and Multiplexed IO</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="05_Web_Servers/Single-Threaded%20vs%20Concurrent%20IO.html" class="syllabus-prereq-link">Single-Threaded vs Concurrent IO</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">web-servers</span>, <span class="syllabus-tag">io-architecture</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/Expires%20and%20Cache-Control%20max-age.html" class="syllabus-guide-link">Expires and Cache-Control max-age</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="07_Caching/Cache%20Processing%20and%20Age%20Calculation.html" class="syllabus-prereq-link">Cache Processing and Age Calculation</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="10_Client_Identification_and_Cookies/Fat%20URLs%20and%20Session%20Rewriting.html" class="syllabus-guide-link">Fat URLs and Session Rewriting</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/URL%20Path%20and%20Parameters.html" class="syllabus-prereq-link">URL Path and Parameters</a>, <a href="02_URLs_and_Resources/URL%20Query%20Strings%20and%20Fragments.html" class="syllabus-prereq-link">URL Query Strings and Fragments</a>, <a href="10_Client_Identification_and_Cookies/Identification%20Headers%20and%20Client%20IP.html" class="syllabus-prereq-link">Identification Headers and Client IP</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">identification</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="16_Content_Negotiation_and_Transcoding/Format%20Conversion%20and%20Content%20Synthesis.html" class="syllabus-guide-link">Format Conversion and Content Synthesis</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="16_Content_Negotiation_and_Transcoding/Quality%20Values%20and%20Transparent%20Negotiation.html" class="syllabus-prereq-link">Quality Values and Transparent Negotiation</a>, <a href="06_Proxies/Forward%20Reverse%20and%20Intercepting%20Proxies.html" class="syllabus-prereq-link">Forward Reverse and Intercepting Proxies</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">transcoding</span>, <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="06_Proxies/Forward%20Reverse%20and%20Intercepting%20Proxies.html" class="syllabus-guide-link">Forward Reverse and Intercepting Proxies</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/Proxies%20Caches%20and%20Gateways.html" class="syllabus-prereq-link">Proxies Caches and Gateways</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">architecture</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/Freshness%20Lifetime%20Heuristic.html" class="syllabus-guide-link">Freshness Lifetime Heuristic</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="07_Caching/Expires%20and%20Cache-Control%20max-age.html" class="syllabus-prereq-link">Expires and Cache-Control max-age</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">algorithms</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="06_Proxies/Full%20vs%20Partial%20Proxy%20URIs.html" class="syllabus-guide-link">Full vs Partial Proxy URIs</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Start%20Line%20Syntax.html" class="syllabus-prereq-link">Start Line Syntax</a>, <a href="06_Proxies/Forward%20Reverse%20and%20Intercepting%20Proxies.html" class="syllabus-prereq-link">Forward Reverse and Intercepting Proxies</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">uri</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/GET%20and%20HEAD%20Methods.html" class="syllabus-guide-link">GET and HEAD Methods</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Safe%20and%20Idempotent%20Methods.html" class="syllabus-prereq-link">Safe and Idempotent Methods</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">methods</span>, <span class="syllabus-tag">get</span>, <span class="syllabus-tag">head</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/General%20and%20Entity%20Headers.html" class="syllabus-guide-link">General and Entity Headers</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Header%20Syntax%20and%20Continuation.html" class="syllabus-prereq-link">Header Syntax and Continuation</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">appendix-c</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/Graceful%20Close%20and%20Half%20Close.html" class="syllabus-guide-link">Graceful Close and Half Close</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/HTTP%20Pipelining.html" class="syllabus-prereq-link">HTTP Pipelining</a>, <a href="04_Connection_Management/Connection%20Hop-by-Hop%20Header.html" class="syllabus-prereq-link">Connection Hop-by-Hop Header</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">tcp</span>, <span class="syllabus-tag">graceful-close</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="09_Web_Robots/HTML%20Robots%20META%20Tags.html" class="syllabus-guide-link">HTML Robots META Tags</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="09_Web_Robots/robots.txt%20Directives%20and%20Prefix%20Matching.html" class="syllabus-prereq-link">robots.txt Directives and Prefix Matching</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">robots</span>, <span class="syllabus-tag">html</span>, <span class="syllabus-tag">exclusion</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/HTTP%201.0%20Keep-Alive%20and%20Proxy-Connection.html" class="syllabus-guide-link">HTTP 1.0 Keep-Alive and Proxy-Connection</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/Serial%20and%20Parallel%20Connections.html" class="syllabus-prereq-link">Serial and Parallel Connections</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">keep-alive</span>, <span class="syllabus-tag">proxies</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/HTTP%201.1%20Persistent%20Connections.html" class="syllabus-guide-link">HTTP 1.1 Persistent Connections</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/HTTP%201.0%20Keep-Alive%20and%20Proxy-Connection.html" class="syllabus-prereq-link">HTTP 1.0 Keep-Alive and Proxy-Connection</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">persistent</span>, <span class="syllabus-tag">rfc-2616</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/HTTP%20Pipelining.html" class="syllabus-guide-link">HTTP Pipelining</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/HTTP%201.1%20Persistent%20Connections.html" class="syllabus-prereq-link">HTTP 1.1 Persistent Connections</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">pipelining</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="01_Overview_of_HTTP/HTTP%20Transactions.html" class="syllabus-guide-link">HTTP Transactions</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/URI%20URL%20and%20URN.html" class="syllabus-prereq-link">URI URL and URN</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">overview</span>, <span class="syllabus-tag">transactions</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="13_Secure_HTTP/HTTPS%20CONNECT%20Tunneling.html" class="syllabus-guide-link">HTTPS CONNECT Tunneling</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="08_Gateways_Tunnels_and_Relays/CONNECT%20Method%20and%20SSL%20Tunneling.html" class="syllabus-prereq-link">CONNECT Method and SSL Tunneling</a>, <a href="13_Secure_HTTP/SSL%20TLS%20Handshake%20and%20Session%20Keys.html" class="syllabus-prereq-link">SSL TLS Handshake and Session Keys</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">https</span>, <span class="syllabus-tag">tunnels</span>, <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="13_Secure_HTTP/HTTPS%20Scheme%20and%20Port%20443.html" class="syllabus-guide-link">HTTPS Scheme and Port 443</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/URL%20Schemes%20and%20Ports.html" class="syllabus-prereq-link">URL Schemes and Ports</a>, <a href="13_Secure_HTTP/Digital%20Signatures%20and%20X.509%20Certificates.html" class="syllabus-prereq-link">Digital Signatures and X.509 Certificates</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">https</span>, <span class="syllabus-tag">tls</span>, <span class="syllabus-tag">ports</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/Header%20Syntax%20and%20Continuation.html" class="syllabus-guide-link">Header Syntax and Continuation</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Start%20Line%20Syntax.html" class="syllabus-prereq-link">Start Line Syntax</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">headers</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="10_Client_Identification_and_Cookies/Identification%20Headers%20and%20Client%20IP.html" class="syllabus-guide-link">Identification Headers and Client IP</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Request%20and%20Response%20Headers.html" class="syllabus-prereq-link">Request and Response Headers</a>, <a href="06_Proxies/Forward%20Reverse%20and%20Intercepting%20Proxies.html" class="syllabus-prereq-link">Forward Reverse and Intercepting Proxies</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">identification</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="06_Proxies/In-Flight%20URI%20Modification%20and%20Host%20Resolution.html" class="syllabus-guide-link">In-Flight URI Modification and Host Resolution</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="06_Proxies/Full%20vs%20Partial%20Proxy%20URIs.html" class="syllabus-prereq-link">Full vs Partial Proxy URIs</a>, <a href="02_URLs_and_Resources/Percent%20Encoding%20and%20Unsafe%20Characters.html" class="syllabus-prereq-link">Percent Encoding and Unsafe Characters</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">uri</span>, <span class="syllabus-tag">dns</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/Inbound%20and%20Downstream%20Flow.html" class="syllabus-guide-link">Inbound and Downstream Flow</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/HTTP%20Transactions.html" class="syllabus-prereq-link">HTTP Transactions</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">flow</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="15_Internationalization/Internationalized%20URI%20Encoding.html" class="syllabus-guide-link">Internationalized URI Encoding</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/Percent%20Encoding%20and%20Unsafe%20Characters.html" class="syllabus-prereq-link">Percent Encoding and Unsafe Characters</a>, <a href="15_Internationalization/Character%20Sets%20Accept-Charset%20and%20UTF-8.html" class="syllabus-prereq-link">Character Sets Accept-Charset and UTF-8</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">i18n</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">encoding</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="01_Overview_of_HTTP/MIME%20Media%20Types.html" class="syllabus-guide-link">MIME Media Types</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-empty">–</span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">overview</span>, <span class="syllabus-tag">mime</span>, <span class="syllabus-tag">resources</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="05_Web_Servers/MIME%20Typing%20Redirection%20and%20Server%20Logging.html" class="syllabus-guide-link">MIME Typing Redirection and Server Logging</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/MIME%20Media%20Types.html" class="syllabus-prereq-link">MIME Media Types</a>, <a href="03_HTTP_Messages/3xx%20Redirection%20Status%20Codes.html" class="syllabus-prereq-link">3xx Redirection Status Codes</a>, <a href="05_Web_Servers/Docroots%20and%20Virtual%20Host%20Mapping.html" class="syllabus-prereq-link">Docroots and Virtual Host Mapping</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">web-servers</span>, <span class="syllabus-tag">mime</span>, <span class="syllabus-tag">logging</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="06_Proxies/Max-Forwards%20and%20Proxy-Authenticate.html" class="syllabus-guide-link">Max-Forwards and Proxy-Authenticate</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="06_Proxies/Via%20Header%20and%20Loop%20Detection.html" class="syllabus-prereq-link">Via Header and Loop Detection</a>, <a href="03_HTTP_Messages/TRACE%20OPTIONS%20and%20Extension%20Methods.html" class="syllabus-prereq-link">TRACE OPTIONS and Extension Methods</a>, <a href="03_HTTP_Messages/4xx%20Client%20Error%20Status%20Codes.html" class="syllabus-prereq-link">4xx Client Error Status Codes</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">authentication</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/PUT%20POST%20and%20DELETE%20Methods.html" class="syllabus-guide-link">PUT POST and DELETE Methods</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Safe%20and%20Idempotent%20Methods.html" class="syllabus-prereq-link">Safe and Idempotent Methods</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">methods</span>, <span class="syllabus-tag">put</span>, <span class="syllabus-tag">post</span>, <span class="syllabus-tag">delete</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="02_URLs_and_Resources/Percent%20Encoding%20and%20Unsafe%20Characters.html" class="syllabus-guide-link">Percent Encoding and Unsafe Characters</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/URL%20Path%20and%20Parameters.html" class="syllabus-prereq-link">URL Path and Parameters</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">encoding</span>, <span class="syllabus-tag">rfc-2396</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/Private%20Public%20and%20Hierarchical%20Caches.html" class="syllabus-guide-link">Private Public and Hierarchical Caches</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="07_Caching/Cache%20Hits%20Misses%20and%20Revalidation.html" class="syllabus-prereq-link">Cache Hits Misses and Revalidation</a>, <a href="06_Proxies/Proxy%20Hierarchies%20and%20Content%20Routing.html" class="syllabus-prereq-link">Proxy Hierarchies and Content Routing</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">architecture</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="01_Overview_of_HTTP/Protocol%20Versions.html" class="syllabus-guide-link">Protocol Versions</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/HTTP%20Transactions.html" class="syllabus-prereq-link">HTTP Transactions</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">overview</span>, <span class="syllabus-tag">versions</span>, <span class="syllabus-tag">rfc-2616</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="01_Overview_of_HTTP/Proxies%20Caches%20and%20Gateways.html" class="syllabus-guide-link">Proxies Caches and Gateways</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/HTTP%20Transactions.html" class="syllabus-prereq-link">HTTP Transactions</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">overview</span>, <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">gateways</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="06_Proxies/Proxy%20Hierarchies%20and%20Content%20Routing.html" class="syllabus-guide-link">Proxy Hierarchies and Content Routing</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="06_Proxies/Forward%20Reverse%20and%20Intercepting%20Proxies.html" class="syllabus-prereq-link">Forward Reverse and Intercepting Proxies</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">routing</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="16_Content_Negotiation_and_Transcoding/Quality%20Values%20and%20Transparent%20Negotiation.html" class="syllabus-guide-link">Quality Values and Transparent Negotiation</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="16_Content_Negotiation_and_Transcoding/Client-Driven%20vs%20Server-Driven%20Negotiation.html" class="syllabus-prereq-link">Client-Driven vs Server-Driven Negotiation</a>, <a href="07_Caching/Vary%20Header%20and%20Cache%20Keys.html" class="syllabus-prereq-link">Vary Header and Cache Keys</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">content-negotiation</span>, <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">vary</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="15_Internationalization/RFC%203066%20Language%20Tags%20and%20Accept-Language.html" class="syllabus-guide-link">RFC 3066 Language Tags and Accept-Language</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Request%20and%20Response%20Headers.html" class="syllabus-prereq-link">Request and Response Headers</a>, <a href="15_Internationalization/Character%20Sets%20Accept-Charset%20and%20UTF-8.html" class="syllabus-prereq-link">Character Sets Accept-Charset and UTF-8</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">i18n</span>, <span class="syllabus-tag">language-tags</span>, <span class="syllabus-tag">rfc3066</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="14_Entities_and_Encodings/Range%20and%20206%20Partial%20Content.html" class="syllabus-guide-link">Range and 206 Partial Content</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="14_Entities_and_Encodings/Entity%20Framing%20Content-Length%20and%20Content-MD5.html" class="syllabus-prereq-link">Entity Framing Content-Length and Content-MD5</a>, <a href="07_Caching/Conditional%20GET%20Validation.html" class="syllabus-prereq-link">Conditional GET Validation</a>, <a href="14_Entities_and_Encodings/Content-Type%20and%20Multipart%20Bodies.html" class="syllabus-prereq-link">Content-Type and Multipart Bodies</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">entities</span>, <span class="syllabus-tag">range</span>, <span class="syllabus-tag">validators</span>, <span class="syllabus-tag">part-4</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="02_URLs_and_Resources/Relative%20Reference%20Resolution.html" class="syllabus-guide-link">Relative Reference Resolution</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/Base%20URLs.html" class="syllabus-prereq-link">Base URLs</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">rfc-2396</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="05_Web_Servers/Request%20Message%20Parsing.html" class="syllabus-guide-link">Request Message Parsing</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="05_Web_Servers/Socket%20Accept%20and%20Client%20Identification.html" class="syllabus-prereq-link">Socket Accept and Client Identification</a>, <a href="03_HTTP_Messages/Start%20Line%20Syntax.html" class="syllabus-prereq-link">Start Line Syntax</a>, <a href="03_HTTP_Messages/Header%20Syntax%20and%20Continuation.html" class="syllabus-prereq-link">Header Syntax and Continuation</a>, <a href="03_HTTP_Messages/Entity%20Body%20Framing.html" class="syllabus-prereq-link">Entity Body Framing</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">web-servers</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/Request%20and%20Response%20Headers.html" class="syllabus-guide-link">Request and Response Headers</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/General%20and%20Entity%20Headers.html" class="syllabus-prereq-link">General and Entity Headers</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">appendix-c</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="13_Secure_HTTP/SSL%20TLS%20Handshake%20and%20Session%20Keys.html" class="syllabus-guide-link">SSL TLS Handshake and Session Keys</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="13_Secure_HTTP/HTTPS%20Scheme%20and%20Port%20443.html" class="syllabus-prereq-link">HTTPS Scheme and Port 443</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">https</span>, <span class="syllabus-tag">tls</span>, <span class="syllabus-tag">handshake</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/Safe%20and%20Idempotent%20Methods.html" class="syllabus-guide-link">Safe and Idempotent Methods</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Start%20Line%20Syntax.html" class="syllabus-prereq-link">Start Line Syntax</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">methods</span>, <span class="syllabus-tag">idempotency</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="11_Basic_Authentication/Security%20Realms%20and%20Protection%20Spaces.html" class="syllabus-guide-link">Security Realms and Protection Spaces</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="11_Basic_Authentication/WWW-Authenticate%20and%20401%20Challenges.html" class="syllabus-prereq-link">WWW-Authenticate and 401 Challenges</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">authentication</span>, <span class="syllabus-tag">realms</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/Serial%20and%20Parallel%20Connections.html" class="syllabus-guide-link">Serial and Parallel Connections</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/TCP%20Handshake%20and%20Slow%20Start.html" class="syllabus-prereq-link">TCP Handshake and Slow Start</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">parallel</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="13_Secure_HTTP/Server%20Certificate%20and%20Hostname%20Validation.html" class="syllabus-guide-link">Server Certificate and Hostname Validation</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="13_Secure_HTTP/SSL%20TLS%20Handshake%20and%20Session%20Keys.html" class="syllabus-prereq-link">SSL TLS Handshake and Session Keys</a>, <a href="05_Web_Servers/Docroots%20and%20Virtual%20Host%20Mapping.html" class="syllabus-prereq-link">Docroots and Virtual Host Mapping</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">https</span>, <span class="syllabus-tag">certificates</span>, <span class="syllabus-tag">validation</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="10_Client_Identification_and_Cookies/Session%20vs%20Persistent%20Cookies.html" class="syllabus-guide-link">Session vs Persistent Cookies</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="10_Client_Identification_and_Cookies/Identification%20Headers%20and%20Client%20IP.html" class="syllabus-prereq-link">Identification Headers and Client IP</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">cookies</span>, <span class="syllabus-tag">state</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="10_Client_Identification_and_Cookies/Set-Cookie%20Cookie2%20and%20Scoping.html" class="syllabus-guide-link">Set-Cookie Cookie2 and Scoping</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="10_Client_Identification_and_Cookies/Session%20vs%20Persistent%20Cookies.html" class="syllabus-prereq-link">Session vs Persistent Cookies</a>, <a href="02_URLs_and_Resources/URL%20Schemes%20and%20Ports.html" class="syllabus-prereq-link">URL Schemes and Ports</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">cookies</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">rfc2965</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="05_Web_Servers/Single-Threaded%20vs%20Concurrent%20IO.html" class="syllabus-guide-link">Single-Threaded vs Concurrent IO</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/TCP%20Streams%20and%20Sockets.html" class="syllabus-prereq-link">TCP Streams and Sockets</a>, <a href="04_Connection_Management/Serial%20and%20Parallel%20Connections.html" class="syllabus-prereq-link">Serial and Parallel Connections</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">web-servers</span>, <span class="syllabus-tag">io-architecture</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="05_Web_Servers/Socket%20Accept%20and%20Client%20Identification.html" class="syllabus-guide-link">Socket Accept and Client Identification</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/TCP%20Handshake%20and%20Slow%20Start.html" class="syllabus-prereq-link">TCP Handshake and Slow Start</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">web-servers</span>, <span class="syllabus-tag">tcp</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="02_URLs_and_Resources/Standard%20URI%20Schemes.html" class="syllabus-guide-link">Standard URI Schemes</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/URL%20Schemes%20and%20Ports.html" class="syllabus-prereq-link">URL Schemes and Ports</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">schemes</span>, <span class="syllabus-tag">appendix-a</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/Start%20Line%20Syntax.html" class="syllabus-guide-link">Start Line Syntax</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Inbound%20and%20Downstream%20Flow.html" class="syllabus-prereq-link">Inbound and Downstream Flow</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">syntax</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="13_Secure_HTTP/Symmetric%20vs%20Public-Key%20Cryptography.html" class="syllabus-guide-link">Symmetric vs Public-Key Cryptography</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/TCP%20Handshake%20and%20Slow%20Start.html" class="syllabus-prereq-link">TCP Handshake and Slow Start</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">security</span>, <span class="syllabus-tag">cryptography</span>, <span class="syllabus-tag">https</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/TCP%20Handshake%20and%20Slow%20Start.html" class="syllabus-guide-link">TCP Handshake and Slow Start</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/TCP%20Streams%20and%20Sockets.html" class="syllabus-prereq-link">TCP Streams and Sockets</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">tcp</span>, <span class="syllabus-tag">performance</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="01_Overview_of_HTTP/TCP%20IP%20Foundation.html" class="syllabus-guide-link">TCP IP Foundation</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-empty">–</span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">overview</span>, <span class="syllabus-tag">tcp-ip</span>, <span class="syllabus-tag">dns</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/TCP%20Streams%20and%20Sockets.html" class="syllabus-guide-link">TCP Streams and Sockets</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/TCP%20IP%20Foundation.html" class="syllabus-prereq-link">TCP IP Foundation</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">tcp</span>, <span class="syllabus-tag">sockets</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="04_Connection_Management/TIME_WAIT%20and%20Port%20Exhaustion.html" class="syllabus-guide-link">TIME_WAIT and Port Exhaustion</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="04_Connection_Management/TCP%20Streams%20and%20Sockets.html" class="syllabus-prereq-link">TCP Streams and Sockets</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">connections</span>, <span class="syllabus-tag">tcp</span>, <span class="syllabus-tag">time-wait</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="03_HTTP_Messages/TRACE%20OPTIONS%20and%20Extension%20Methods.html" class="syllabus-guide-link">TRACE OPTIONS and Extension Methods</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/Safe%20and%20Idempotent%20Methods.html" class="syllabus-prereq-link">Safe and Idempotent Methods</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">messages</span>, <span class="syllabus-tag">methods</span>, <span class="syllabus-tag">trace</span>, <span class="syllabus-tag">options</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="01_Overview_of_HTTP/Telnet%20HTTP%20Inspection.html" class="syllabus-guide-link">Telnet HTTP Inspection</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/TCP%20IP%20Foundation.html" class="syllabus-prereq-link">TCP IP Foundation</a>, <a href="01_Overview_of_HTTP/HTTP%20Transactions.html" class="syllabus-prereq-link">HTTP Transactions</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">overview</span>, <span class="syllabus-tag">telnet</span>, <span class="syllabus-tag">debugging</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="01_Overview_of_HTTP/Tunnels%20and%20User%20Agents.html" class="syllabus-guide-link">Tunnels and User Agents</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/HTTP%20Transactions.html" class="syllabus-prereq-link">HTTP Transactions</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">overview</span>, <span class="syllabus-tag">tunnels</span>, <span class="syllabus-tag">user-agents</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="01_Overview_of_HTTP/URI%20URL%20and%20URN.html" class="syllabus-guide-link">URI URL and URN</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-empty">–</span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">overview</span>, <span class="syllabus-tag">uri</span>, <span class="syllabus-tag">url</span>, <span class="syllabus-tag">urn</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="02_URLs_and_Resources/URL%20Authority%20and%20Credentials.html" class="syllabus-guide-link">URL Authority and Credentials</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/URL%20Schemes%20and%20Ports.html" class="syllabus-prereq-link">URL Schemes and Ports</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">credentials</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="09_Web_Robots/URL%20Canonicalization%20and%20Cycle%20Avoidance.html" class="syllabus-guide-link">URL Canonicalization and Cycle Avoidance</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/Relative%20Reference%20Resolution.html" class="syllabus-prereq-link">Relative Reference Resolution</a>, <a href="02_URLs_and_Resources/Percent%20Encoding%20and%20Unsafe%20Characters.html" class="syllabus-prereq-link">Percent Encoding and Unsafe Characters</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">robots</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="02_URLs_and_Resources/URL%20Path%20and%20Parameters.html" class="syllabus-guide-link">URL Path and Parameters</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/URL%20Authority%20and%20Credentials.html" class="syllabus-prereq-link">URL Authority and Credentials</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">paths</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="02_URLs_and_Resources/URL%20Query%20Strings%20and%20Fragments.html" class="syllabus-guide-link">URL Query Strings and Fragments</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="02_URLs_and_Resources/URL%20Path%20and%20Parameters.html" class="syllabus-prereq-link">URL Path and Parameters</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">query</span>, <span class="syllabus-tag">fragment</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="02_URLs_and_Resources/URL%20Schemes%20and%20Ports.html" class="syllabus-guide-link">URL Schemes and Ports</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="01_Overview_of_HTTP/URI%20URL%20and%20URN.html" class="syllabus-prereq-link">URI URL and URN</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">part-1</span>, <span class="syllabus-tag">urls</span>, <span class="syllabus-tag">syntax</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/Vary%20Header%20and%20Cache%20Keys.html" class="syllabus-guide-link">Vary Header and Cache Keys</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="07_Caching/Cache%20Processing%20and%20Age%20Calculation.html" class="syllabus-prereq-link">Cache Processing and Age Calculation</a>, <a href="03_HTTP_Messages/Request%20and%20Response%20Headers.html" class="syllabus-prereq-link">Request and Response Headers</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="06_Proxies/Via%20Header%20and%20Loop%20Detection.html" class="syllabus-guide-link">Via Header and Loop Detection</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/General%20and%20Entity%20Headers.html" class="syllabus-prereq-link">General and Entity Headers</a>, <a href="03_HTTP_Messages/Inbound%20and%20Downstream%20Flow.html" class="syllabus-prereq-link">Inbound and Downstream Flow</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">proxies</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="11_Basic_Authentication/WWW-Authenticate%20and%20401%20Challenges.html" class="syllabus-guide-link">WWW-Authenticate and 401 Challenges</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="03_HTTP_Messages/4xx%20Client%20Error%20Status%20Codes.html" class="syllabus-prereq-link">4xx Client Error Status Codes</a>, <a href="06_Proxies/Max-Forwards%20and%20Proxy-Authenticate.html" class="syllabus-prereq-link">Max-Forwards and Proxy-Authenticate</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">authentication</span>, <span class="syllabus-tag">basic-auth</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="07_Caching/no-store%20no-cache%20and%20must-revalidate.html" class="syllabus-guide-link">no-store no-cache and must-revalidate</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="07_Caching/Expires%20and%20Cache-Control%20max-age.html" class="syllabus-prereq-link">Expires and Cache-Control max-age</a>, <a href="07_Caching/Conditional%20GET%20Validation.html" class="syllabus-prereq-link">Conditional GET Validation</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">caching</span>, <span class="syllabus-tag">headers</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="12_Digest_Authentication/qop%20auth%20vs%20auth-int.html" class="syllabus-guide-link">qop auth vs auth-int</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="12_Digest_Authentication/Digest%20A1%20A2%20and%20KD%20Calculations.html" class="syllabus-prereq-link">Digest A1 A2 and KD Calculations</a>, <a href="03_HTTP_Messages/Entity%20Body%20Framing.html" class="syllabus-prereq-link">Entity Body Framing</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">digest-auth</span>, <span class="syllabus-tag">integrity</span>, <span class="syllabus-tag">part-3</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td class="syllabus-guide-cell">
+            <a href="09_Web_Robots/robots.txt%20Directives%20and%20Prefix%20Matching.html" class="syllabus-guide-link">robots.txt Directives and Prefix Matching</a>
+          </td>
+          <td class="syllabus-prereqs-cell">
+            
+            <span class="syllabus-prereq-list">
+              <a href="09_Web_Robots/Crawler%20Request%20Headers%20and%20Etiquette.html" class="syllabus-prereq-link">Crawler Request Headers and Etiquette</a>, <a href="03_HTTP_Messages/2xx%20Success%20Status%20Codes.html" class="syllabus-prereq-link">2xx Success Status Codes</a>, <a href="03_HTTP_Messages/4xx%20Client%20Error%20Status%20Codes.html" class="syllabus-prereq-link">4xx Client Error Status Codes</a>
+            </span>
+            
+          </td>
+          <td class="syllabus-tags-cell">
+            
+            <span class="syllabus-tags-list">
+              <span class="syllabus-tag">robots</span>, <span class="syllabus-tag">exclusion</span>, <span class="syllabus-tag">part-2</span>
+            </span>
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+</section>
+
+</div>
+
+    <script src="assets/vendor/mermaid/mermaid.min.js"></script>
+    <script>
+      if (typeof mermaid !== "undefined") {
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "neutral",
+          securityLevel: "loose",
+          flowchart: { htmlLabels: true }
+        });
+
+        const renderMermaid = () => {
+          const blocks = document.querySelectorAll("pre code.language-mermaid");
+          blocks.forEach((block) => {
+            const pre = block.parentElement;
+            const container = document.createElement("div");
+            container.className = "mermaid";
+            const clone = block.cloneNode(true);
+            clone.querySelectorAll("br").forEach((br) => {
+              br.parentNode.replaceChild(document.createTextNode("<br/>"), br);
+            });
+            container.textContent = clone.textContent;
+            pre.parentNode.replaceChild(container, pre);
+          });
+          if (document.querySelectorAll(".mermaid").length > 0) {
+            mermaid.run();
+          }
+        };
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", renderMermaid);
+        } else {
+          renderMermaid();
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1922 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TCP IP Foundation</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../assets/style.css" />
+
+    
+    <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css" />
+    <script defer src="../assets/vendor/katex/katex.min.js"></script>
+    <script
+      defer
+      src="../assets/vendor/katex/contrib/auto-render.min.js"
+      onload="
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true },
+          ],
+          throwOnError: false,
+        })
+      "
+    ></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-home-link">
+          <span class="home-title">Home</span>
+        </a>
+      </div>
+
+      
+      <div class="sidebar-section sidebar-section-tours">
+        <h3 class="sidebar-heading">
+          <span class="sidebar-heading-accent"></span>
+          <span class="sidebar-heading-text">Tours</span>
+        </h3>
+        
+        <details class="sidebar-tour-group" data-group-id="tour-Part I: HTTP - The Web&#39;s Foundation">
+          <summary class="sidebar-tour-summary">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-tour-name">Part I: HTTP - The Web&#39;s Foundation</span>
+            <span class="sidebar-count">(4)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="Overview%20of%20HTTP.html">Overview of HTTP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../02_URLs_and_Resources/URLs%20and%20Resources.html">URLs and Resources</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/HTTP%20Messages.html">HTTP Messages</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/Connection%20Management.html">Connection Management</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-tour-group" data-group-id="tour-Part II: HTTP Architecture &amp; Intermediaries">
+          <summary class="sidebar-tour-summary">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-tour-name">Part II: HTTP Architecture &amp; Intermediaries</span>
+            <span class="sidebar-count">(5)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="../05_Web_Servers/Web%20Servers.html">Web Servers</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../06_Proxies/Proxies.html">Proxies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Caching.html">Caching</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../08_Gateways_Tunnels_and_Relays/Gateways%20Tunnels%20and%20Relays.html">Gateways Tunnels and Relays</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../09_Web_Robots/Web%20Robots.html">Web Robots</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-tour-group" data-group-id="tour-Part III: Identification, Authorization, and Security">
+          <summary class="sidebar-tour-summary">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-tour-name">Part III: Identification, Authorization, and Security</span>
+            <span class="sidebar-count">(4)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="../10_Client_Identification_and_Cookies/Client%20Identification%20and%20Cookies.html">Client Identification and Cookies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../11_Basic_Authentication/Basic%20Authentication.html">Basic Authentication</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../12_Digest_Authentication/Digest%20Authentication.html">Digest Authentication</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/Secure%20HTTP.html">Secure HTTP</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-tour-group" data-group-id="tour-Part IV: Entities, Encodings, and Internationalization">
+          <summary class="sidebar-tour-summary">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-tour-name">Part IV: Entities, Encodings, and Internationalization</span>
+            <span class="sidebar-count">(3)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Entities%20and%20Encodings.html">Entities and Encodings</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../15_Internationalization/Internationalization.html">Internationalization</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../16_Content_Negotiation_and_Transcoding/Content%20Negotiation%20and%20Transcoding.html">Content Negotiation and Transcoding</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-tour-group" data-group-id="tour-Track: HTTP Performance &amp; Caching">
+          <summary class="sidebar-tour-summary">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-tour-name">Track: HTTP Performance &amp; Caching</span>
+            <span class="sidebar-count">(10)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/Connection%20Management.html">Connection Management</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/HTTP%201.1%20Persistent%20Connections.html">HTTP 1.1 Persistent Connections</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/HTTP%20Pipelining.html">HTTP Pipelining</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Caching.html">Caching</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Cache%20Freshness%20and%20Expiration.html">Cache Freshness and Expiration</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Conditional%20GET%20Validation.html">Conditional GET Validation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Chunked%20Transfer%20Encoding.html">Chunked Transfer Encoding</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Content-Encoding%20gzip%20and%20deflate.html">Content-Encoding gzip and deflate</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Range%20and%20206%20Partial%20Content.html">Range and 206 Partial Content</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Delta%20Encoding%20and%20Instance%20Manipulation.html">Delta Encoding and Instance Manipulation</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-tour-group" data-group-id="tour-Track: Web Security &amp; Trust">
+          <summary class="sidebar-tour-summary">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-tour-name">Track: Web Security &amp; Trust</span>
+            <span class="sidebar-count">(8)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="../10_Client_Identification_and_Cookies/Client%20Identification%20and%20Cookies.html">Client Identification and Cookies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../11_Basic_Authentication/Basic%20Authentication.html">Basic Authentication</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../12_Digest_Authentication/Digest%20Authentication.html">Digest Authentication</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/Secure%20HTTP.html">Secure HTTP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/HTTPS%20and%20TLS%20Handshake.html">HTTPS and TLS Handshake</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/Server%20Certificate%20and%20Hostname%20Validation.html">Server Certificate and Hostname Validation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../08_Gateways_Tunnels_and_Relays/CONNECT%20Method%20and%20SSL%20Tunneling.html">CONNECT Method and SSL Tunneling</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/HTTPS%20CONNECT%20Tunneling.html">HTTPS CONNECT Tunneling</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+      </div>
+      
+
+      
+      <div class="sidebar-section sidebar-section-scopes">
+        <h3 class="sidebar-heading">
+          <span class="sidebar-heading-accent"></span>
+          <span class="sidebar-heading-text">Scopes</span>
+        </h3>
+        
+        <details class="sidebar-scope-group" data-group-id="scope-definition">
+          <summary class="sidebar-scope-title">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-scope-name">definition</span>
+            <span class="sidebar-count">(102)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/1xx%20Informational%20and%20100%20Continue.html">1xx Informational and 100 Continue</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/2xx%20Success%20Status%20Codes.html">2xx Success Status Codes</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/3xx%20Redirection%20Status%20Codes.html">3xx Redirection Status Codes</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/4xx%20Client%20Error%20Status%20Codes.html">4xx Client Error Status Codes</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/5xx%20Server%20Error%20Status%20Codes.html">5xx Server Error Status Codes</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../12_Digest_Authentication/Authentication-Info%20and%20Mutual%20Auth.html">Authentication-Info and Mutual Auth</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../02_URLs_and_Resources/Base%20URLs.html">Base URLs</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../11_Basic_Authentication/Base-64%20Credential%20Encoding.html">Base-64 Credential Encoding</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../11_Basic_Authentication/Basic%20Auth%20Security%20Flaws.html">Basic Auth Security Flaws</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../08_Gateways_Tunnels_and_Relays/Blind%20Relays%20and%20Connection%20Pitfalls.html">Blind Relays and Connection Pitfalls</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../08_Gateways_Tunnels_and_Relays/CGI%20and%20Application%20Server%20Gateways.html">CGI and Application Server Gateways</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../08_Gateways_Tunnels_and_Relays/CONNECT%20Method%20and%20SSL%20Tunneling.html">CONNECT Method and SSL Tunneling</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Cache%20Hits%20Misses%20and%20Revalidation.html">Cache Hits Misses and Revalidation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Cache%20Processing%20and%20Age%20Calculation.html">Cache Processing and Age Calculation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Cache-Control%20Request%20Directives.html">Cache-Control Request Directives</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../15_Internationalization/Character%20Sets%20Accept-Charset%20and%20UTF-8.html">Character Sets Accept-Charset and UTF-8</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Chunked%20Transfer%20Encoding.html">Chunked Transfer Encoding</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../06_Proxies/Client%20Proxy%20Config%20PAC%20and%20WPAD.html">Client Proxy Config PAC and WPAD</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../16_Content_Negotiation_and_Transcoding/Client-Driven%20vs%20Server-Driven%20Negotiation.html">Client-Driven vs Server-Driven Negotiation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../08_Gateways_Tunnels_and_Relays/Client-Side%20and%20Server-Side%20Protocol%20Gateways.html">Client-Side and Server-Side Protocol Gateways</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Conditional%20GET%20Validation.html">Conditional GET Validation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/Connection%20Hop-by-Hop%20Header.html">Connection Hop-by-Hop Header</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Content-Encoding%20gzip%20and%20deflate.html">Content-Encoding gzip and deflate</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Content-Type%20and%20Multipart%20Bodies.html">Content-Type and Multipart Bodies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../10_Client_Identification_and_Cookies/Cookies%20Caching%20and%20Privacy.html">Cookies Caching and Privacy</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../09_Web_Robots/Crawler%20Request%20Headers%20and%20Etiquette.html">Crawler Request Headers and Etiquette</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../12_Digest_Authentication/Cryptographic%20Nonces%20and%20Replay%20Prevention.html">Cryptographic Nonces and Replay Prevention</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/Delayed%20Acks%20and%20Nagle%20Algorithm.html">Delayed Acks and Nagle Algorithm</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Delta%20Encoding%20and%20Instance%20Manipulation.html">Delta Encoding and Instance Manipulation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../12_Digest_Authentication/Digest%20A1%20A2%20and%20KD%20Calculations.html">Digest A1 A2 and KD Calculations</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/Digital%20Signatures%20and%20X.509%20Certificates.html">Digital Signatures and X.509 Certificates</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../05_Web_Servers/Docroots%20and%20Virtual%20Host%20Mapping.html">Docroots and Virtual Host Mapping</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/Entity%20Body%20Framing.html">Entity Body Framing</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Entity%20Framing%20Content-Length%20and%20Content-MD5.html">Entity Framing Content-Length and Content-MD5</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../05_Web_Servers/Event-Driven%20and%20Multiplexed%20IO.html">Event-Driven and Multiplexed IO</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Expires%20and%20Cache-Control%20max-age.html">Expires and Cache-Control max-age</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../10_Client_Identification_and_Cookies/Fat%20URLs%20and%20Session%20Rewriting.html">Fat URLs and Session Rewriting</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../16_Content_Negotiation_and_Transcoding/Format%20Conversion%20and%20Content%20Synthesis.html">Format Conversion and Content Synthesis</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../06_Proxies/Forward%20Reverse%20and%20Intercepting%20Proxies.html">Forward Reverse and Intercepting Proxies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Freshness%20Lifetime%20Heuristic.html">Freshness Lifetime Heuristic</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../06_Proxies/Full%20vs%20Partial%20Proxy%20URIs.html">Full vs Partial Proxy URIs</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/GET%20and%20HEAD%20Methods.html">GET and HEAD Methods</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/General%20and%20Entity%20Headers.html">General and Entity Headers</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/Graceful%20Close%20and%20Half%20Close.html">Graceful Close and Half Close</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../09_Web_Robots/HTML%20Robots%20META%20Tags.html">HTML Robots META Tags</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/HTTP%201.0%20Keep-Alive%20and%20Proxy-Connection.html">HTTP 1.0 Keep-Alive and Proxy-Connection</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/HTTP%201.1%20Persistent%20Connections.html">HTTP 1.1 Persistent Connections</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/HTTP%20Pipelining.html">HTTP Pipelining</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="HTTP%20Transactions.html">HTTP Transactions</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/HTTPS%20CONNECT%20Tunneling.html">HTTPS CONNECT Tunneling</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/HTTPS%20Scheme%20and%20Port%20443.html">HTTPS Scheme and Port 443</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/Header%20Syntax%20and%20Continuation.html">Header Syntax and Continuation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../10_Client_Identification_and_Cookies/Identification%20Headers%20and%20Client%20IP.html">Identification Headers and Client IP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../06_Proxies/In-Flight%20URI%20Modification%20and%20Host%20Resolution.html">In-Flight URI Modification and Host Resolution</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/Inbound%20and%20Downstream%20Flow.html">Inbound and Downstream Flow</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../15_Internationalization/Internationalized%20URI%20Encoding.html">Internationalized URI Encoding</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="MIME%20Media%20Types.html">MIME Media Types</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../05_Web_Servers/MIME%20Typing%20Redirection%20and%20Server%20Logging.html">MIME Typing Redirection and Server Logging</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../06_Proxies/Max-Forwards%20and%20Proxy-Authenticate.html">Max-Forwards and Proxy-Authenticate</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/PUT%20POST%20and%20DELETE%20Methods.html">PUT POST and DELETE Methods</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../02_URLs_and_Resources/Percent%20Encoding%20and%20Unsafe%20Characters.html">Percent Encoding and Unsafe Characters</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Private%20Public%20and%20Hierarchical%20Caches.html">Private Public and Hierarchical Caches</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="Protocol%20Versions.html">Protocol Versions</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="Proxies%20Caches%20and%20Gateways.html">Proxies Caches and Gateways</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../06_Proxies/Proxy%20Hierarchies%20and%20Content%20Routing.html">Proxy Hierarchies and Content Routing</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../16_Content_Negotiation_and_Transcoding/Quality%20Values%20and%20Transparent%20Negotiation.html">Quality Values and Transparent Negotiation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../15_Internationalization/RFC%203066%20Language%20Tags%20and%20Accept-Language.html">RFC 3066 Language Tags and Accept-Language</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Range%20and%20206%20Partial%20Content.html">Range and 206 Partial Content</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../02_URLs_and_Resources/Relative%20Reference%20Resolution.html">Relative Reference Resolution</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../05_Web_Servers/Request%20Message%20Parsing.html">Request Message Parsing</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/Request%20and%20Response%20Headers.html">Request and Response Headers</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/SSL%20TLS%20Handshake%20and%20Session%20Keys.html">SSL TLS Handshake and Session Keys</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/Safe%20and%20Idempotent%20Methods.html">Safe and Idempotent Methods</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../11_Basic_Authentication/Security%20Realms%20and%20Protection%20Spaces.html">Security Realms and Protection Spaces</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/Serial%20and%20Parallel%20Connections.html">Serial and Parallel Connections</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/Server%20Certificate%20and%20Hostname%20Validation.html">Server Certificate and Hostname Validation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../10_Client_Identification_and_Cookies/Session%20vs%20Persistent%20Cookies.html">Session vs Persistent Cookies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../10_Client_Identification_and_Cookies/Set-Cookie%20Cookie2%20and%20Scoping.html">Set-Cookie Cookie2 and Scoping</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../05_Web_Servers/Single-Threaded%20vs%20Concurrent%20IO.html">Single-Threaded vs Concurrent IO</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../05_Web_Servers/Socket%20Accept%20and%20Client%20Identification.html">Socket Accept and Client Identification</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../02_URLs_and_Resources/Standard%20URI%20Schemes.html">Standard URI Schemes</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/Start%20Line%20Syntax.html">Start Line Syntax</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/Symmetric%20vs%20Public-Key%20Cryptography.html">Symmetric vs Public-Key Cryptography</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/TCP%20Handshake%20and%20Slow%20Start.html">TCP Handshake and Slow Start</a>
+            </li>
+            
+            <li class="sidebar-item active">
+              <a href="TCP%20IP%20Foundation.html">TCP IP Foundation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/TCP%20Streams%20and%20Sockets.html">TCP Streams and Sockets</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/TIME_WAIT%20and%20Port%20Exhaustion.html">TIME_WAIT and Port Exhaustion</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/TRACE%20OPTIONS%20and%20Extension%20Methods.html">TRACE OPTIONS and Extension Methods</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="Telnet%20HTTP%20Inspection.html">Telnet HTTP Inspection</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="Tunnels%20and%20User%20Agents.html">Tunnels and User Agents</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="URI%20URL%20and%20URN.html">URI URL and URN</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../02_URLs_and_Resources/URL%20Authority%20and%20Credentials.html">URL Authority and Credentials</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../09_Web_Robots/URL%20Canonicalization%20and%20Cycle%20Avoidance.html">URL Canonicalization and Cycle Avoidance</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../02_URLs_and_Resources/URL%20Path%20and%20Parameters.html">URL Path and Parameters</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../02_URLs_and_Resources/URL%20Query%20Strings%20and%20Fragments.html">URL Query Strings and Fragments</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../02_URLs_and_Resources/URL%20Schemes%20and%20Ports.html">URL Schemes and Ports</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Vary%20Header%20and%20Cache%20Keys.html">Vary Header and Cache Keys</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../06_Proxies/Via%20Header%20and%20Loop%20Detection.html">Via Header and Loop Detection</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../11_Basic_Authentication/WWW-Authenticate%20and%20401%20Challenges.html">WWW-Authenticate and 401 Challenges</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/no-store%20no-cache%20and%20must-revalidate.html">no-store no-cache and must-revalidate</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../12_Digest_Authentication/qop%20auth%20vs%20auth-int.html">qop auth vs auth-int</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../09_Web_Robots/robots.txt%20Directives%20and%20Prefix%20Matching.html">robots.txt Directives and Prefix Matching</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-scope-group" data-group-id="scope-description">
+          <summary class="sidebar-scope-title">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-scope-name">description</span>
+            <span class="sidebar-count">(42)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="../11_Basic_Authentication/Basic%20Scheme%20and%20Base-64.html">Basic Scheme and Base-64</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Cache%20Benefits%20and%20Topologies.html">Cache Benefits and Topologies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Cache%20Freshness%20and%20Expiration.html">Cache Freshness and Expiration</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Cache%20Processing%20Pipeline.html">Cache Processing Pipeline</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../11_Basic_Authentication/Challenge-Response%20Framework.html">Challenge-Response Framework</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../15_Internationalization/Character%20Sets%20and%20Encodings.html">Character Sets and Encodings</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/Connection%20Header%20and%20Closing.html">Connection Header and Closing</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Controlling%20Cachability.html">Controlling Cachability</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../09_Web_Robots/Crawlers%20and%20Robotic%20HTTP.html">Crawlers and Robotic HTTP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/Cryptographic%20Foundations.html">Cryptographic Foundations</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../12_Digest_Authentication/Digest%20Handshake%20and%20Nonces.html">Digest Handshake and Nonces</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Entity%20Structure%20and%20Sizing.html">Entity Structure and Sizing</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="HTTP%20Connections%20and%20TCP.html">HTTP Connections and TCP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../10_Client_Identification_and_Cookies/HTTP%20Cookies%20and%20State.html">HTTP Cookies and State</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/HTTP%20Header%20Categories.html">HTTP Header Categories</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/HTTP%20Request%20Methods.html">HTTP Request Methods</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/HTTP%20Status%20Code%20Taxonomy.html">HTTP Status Code Taxonomy</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../08_Gateways_Tunnels_and_Relays/HTTP%20Tunneling%20and%20Relays.html">HTTP Tunneling and Relays</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/HTTPS%20and%20TLS%20Handshake.html">HTTPS and TLS Handshake</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../15_Internationalization/Language%20Tags%20and%20International%20URIs.html">Language Tags and International URIs</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Media%20Types%20and%20Content%20Encoding.html">Media Types and Content Encoding</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/Message%20Flow%20and%20Structure.html">Message Flow and Structure</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../06_Proxies/Message%20Tracing%20and%20Interoperation.html">Message Tracing and Interoperation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../16_Content_Negotiation_and_Transcoding/Negotiation%20Mechanisms.html">Negotiation Mechanisms</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/Parallel%20Persistent%20and%20Pipelined%20Connections.html">Parallel Persistent and Pipelined Connections</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../08_Gateways_Tunnels_and_Relays/Protocol%20and%20Resource%20Gateways.html">Protocol and Resource Gateways</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../06_Proxies/Proxy%20Request%20Semantics.html">Proxy Request Semantics</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../06_Proxies/Proxy%20Roles%20and%20Topologies.html">Proxy Roles and Topologies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../12_Digest_Authentication/Quality%20of%20Protection%20and%20Hardening.html">Quality of Protection and Hardening</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../02_URLs_and_Resources/Relative%20URLs%20and%20Resolution.html">Relative URLs and Resolution</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../05_Web_Servers/Request%20Acceptance%20and%20Parsing.html">Request Acceptance and Parsing</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../05_Web_Servers/Resource%20Mapping%20and%20Response%20Generation.html">Resource Mapping and Response Generation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../09_Web_Robots/Robots%20Exclusion%20Standard.html">Robots Exclusion Standard</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../10_Client_Identification_and_Cookies/Stateless%20Identification%20Techniques.html">Stateless Identification Techniques</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/TCP%20Mechanics%20and%20Performance.html">TCP Mechanics and Performance</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../16_Content_Negotiation_and_Transcoding/Transcoding%20and%20Content%20Adaptation.html">Transcoding and Content Adaptation</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../02_URLs_and_Resources/URL%20Encoding%20and%20Schemes.html">URL Encoding and Schemes</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../02_URLs_and_Resources/URL%20Syntax%20and%20Components.html">URL Syntax and Components</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Validators%20Range%20and%20Delta%20Requests.html">Validators Range and Delta Requests</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="Web%20Architectural%20Components.html">Web Architectural Components</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="Web%20Clients%20Servers%20and%20Transactions.html">Web Clients Servers and Transactions</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../05_Web_Servers/Web%20Server%20Architectures.html">Web Server Architectures</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+        <details class="sidebar-scope-group" data-group-id="scope-explanation">
+          <summary class="sidebar-scope-title">
+            <svg class="sidebar-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 4 10 8 6 12"></polyline>
+            </svg>
+            <span class="sidebar-scope-name">explanation</span>
+            <span class="sidebar-count">(16)</span>
+          </summary>
+          <ul class="sidebar-list">
+            
+            <li class="sidebar-item">
+              <a href="../11_Basic_Authentication/Basic%20Authentication.html">Basic Authentication</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../07_Caching/Caching.html">Caching</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../10_Client_Identification_and_Cookies/Client%20Identification%20and%20Cookies.html">Client Identification and Cookies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../04_Connection_Management/Connection%20Management.html">Connection Management</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../16_Content_Negotiation_and_Transcoding/Content%20Negotiation%20and%20Transcoding.html">Content Negotiation and Transcoding</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../12_Digest_Authentication/Digest%20Authentication.html">Digest Authentication</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../14_Entities_and_Encodings/Entities%20and%20Encodings.html">Entities and Encodings</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../08_Gateways_Tunnels_and_Relays/Gateways%20Tunnels%20and%20Relays.html">Gateways Tunnels and Relays</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../03_HTTP_Messages/HTTP%20Messages.html">HTTP Messages</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../15_Internationalization/Internationalization.html">Internationalization</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="Overview%20of%20HTTP.html">Overview of HTTP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../06_Proxies/Proxies.html">Proxies</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../13_Secure_HTTP/Secure%20HTTP.html">Secure HTTP</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../02_URLs_and_Resources/URLs%20and%20Resources.html">URLs and Resources</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../09_Web_Robots/Web%20Robots.html">Web Robots</a>
+            </li>
+            
+            <li class="sidebar-item">
+              <a href="../05_Web_Servers/Web%20Servers.html">Web Servers</a>
+            </li>
+            
+          </ul>
+        </details>
+        
+      </div>
+      
+    </aside>
+    <script>
+      (function () {
+        try {
+          const STORAGE_KEY = "qst_sidebar_open_groups";
+          const saved = sessionStorage.getItem(STORAGE_KEY);
+          const openGroups = new Set(saved ? JSON.parse(saved) : []);
+
+          document.querySelectorAll(".sidebar details[data-group-id]").forEach((el) => {
+            const id = el.dataset.groupId;
+            if (openGroups.has(id)) {
+              el.open = true;
+            }
+            el.addEventListener("toggle", () => {
+              if (el.open) {
+                openGroups.add(id);
+              } else {
+                openGroups.delete(id);
+              }
+              try {
+                sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(openGroups)));
+              } catch (_) {}
+            });
+          });
+        } catch (_) {}
+      })();
+    </script>
+    <div class="content">
+<article class="guide-article">
+  <header class="guide-header">
+    <h1>TCP IP Foundation</h1>
+    
+    <div class="guide-byline">
+      <span class="guide-byline-scope">Scope: <em>definition</em></span>
+      <span class="guide-byline-sep">·</span>
+      <span class="guide-byline-tags">Tags: <em>part-1</em>, <em>overview</em>, <em>tcp-ip</em>, <em>dns</em></span>
+    </div>
+    
+  </header>
+
+  <div class="guide-body">
+    <h1 id="tcpip-foundation-for-http"><span class="line-marker" id="L2" data-line="2"></span>TCP/IP Foundation for HTTP</h1>
+<p><span class="line-marker" id="L4" data-line="4"></span>HTTP is an <strong>application-layer protocol</strong> layered directly atop <strong>TCP/IP</strong>, leaving packet routing, retransmission, and error checking to the transport layer.</p>
+<h2 id="guarantees-provided-by-tcp"><span class="line-marker" id="L6" data-line="6"></span>Guarantees Provided by TCP</h2>
+<p><span class="line-marker" id="L8" data-line="8"></span>Once a TCP connection is established between client and server, TCP provides a reliable bit pipe with three essential properties:</p>
+<ul>
+<li><span class="line-marker" id="L10" data-line="10"></span><strong>Error-free data transportation</strong>: Checksums and retransmissions prevent silent corruption.</li>
+<li><span class="line-marker" id="L11" data-line="11"></span><strong>In-order delivery</strong>: Bytes always arrive in the exact order they were transmitted.</li>
+<li><span class="line-marker" id="L12" data-line="12"></span><strong>Unsegmented data stream</strong>: Applications can write data in arbitrary chunk sizes at any time.</li>
+</ul>
+<h2 id="protocol-stack--addressing"><span class="line-marker" id="L14" data-line="14"></span>Protocol Stack &amp; Addressing</h2>
+<span class="line-marker" id="L16" data-line="16"></span><pre tabindex="0" style="background-color:#fff;"><code><span style="display:flex;"><span>Application layer : HTTP
+</span></span><span style="display:flex;"><span>Transport layer   : TCP
+</span></span><span style="display:flex;"><span>Network layer     : IP
+</span></span><span style="display:flex;"><span>Data link layer   : Network-specific link interface
+</span></span><span style="display:flex;"><span>Physical layer    : Physical network hardware
+</span></span></code></pre><p><span class="line-marker" id="L24" data-line="24"></span>To open a TCP connection, an HTTP client needs two values extracted from the URL:</p>
+<ol>
+<li><span class="line-marker" id="L25" data-line="25"></span><strong>IP address</strong>: Resolved from a hostname via <strong>Domain Name Service (DNS)</strong> (e.g., <code>www.joes-hardware.com</code> <span class="math inline">\(\to\)</span> <code>161.58.228.45</code>), or read directly if numeric.</li>
+<li><span class="line-marker" id="L26" data-line="26"></span><strong>TCP port number</strong>: Identifies the target server process; defaults to <strong>port 80</strong> for <code>http://</code> when omitted.</li>
+</ol>
+
+  </div>
+
+  
+  <footer class="guide-appendix">
+    <h2 class="appendix-title">References & Relations</h2>
+
+    
+    <section class="appendix-path-section">
+      <h3 class="appendix-path-title">Learning Trajectory</h3>
+      <table class="appendix-path-table">
+        <thead>
+          <tr>
+            <th scope="col" class="path-col-step">Offset</th>
+            <th scope="col" class="path-col-relation">Relation</th>
+            <th scope="col" class="path-col-scope">Scope</th>
+            <th scope="col" class="path-col-guide">Guide</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr class="path-current-step">
+            <td class="path-step-cell">Current</td>
+            <td class="path-relation-cell">Current</td>
+            <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+            <td class="path-guide-cell">
+              
+              <strong>TCP IP Foundation</strong> <span class="path-current-label">(current guide)</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td class="path-step-cell">+1</td>
+            <td class="path-relation-cell">Subsequent</td>
+            <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+            <td class="path-guide-cell">
+              
+              <a href="../04_Connection_Management/TCP%20Streams%20and%20Sockets.html" class="path-guide-link">TCP Streams and Sockets</a>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td class="path-step-cell">+1</td>
+            <td class="path-relation-cell">Subsequent</td>
+            <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+            <td class="path-guide-cell">
+              
+              <a href="Telnet%20HTTP%20Inspection.html" class="path-guide-link">Telnet HTTP Inspection</a>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td class="path-step-cell">+1</td>
+            <td class="path-relation-cell">Parent</td>
+            <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+            <td class="path-guide-cell">
+              
+              <a href="HTTP%20Connections%20and%20TCP.html" class="path-guide-link">HTTP Connections and TCP</a>
+              
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+
+      
+      <details class="appendix-trajectory-details">
+        <summary class="appendix-trajectory-summary">Show complete trajectory (69 steps)</summary>
+        <table class="appendix-path-table">
+          <thead>
+            <tr>
+              <th scope="col" class="path-col-step">Offset</th>
+              <th scope="col" class="path-col-relation">Relation</th>
+              <th scope="col" class="path-col-scope">Scope</th>
+              <th scope="col" class="path-col-guide">Guide</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr class="path-current-step">
+              <td class="path-step-cell">Current</td>
+              <td class="path-relation-cell">Current</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <strong>TCP IP Foundation</strong> <span class="path-current-label">(current guide)</span>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+1</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/TCP%20Streams%20and%20Sockets.html" class="path-guide-link">TCP Streams and Sockets</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+2</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/TCP%20Handshake%20and%20Slow%20Start.html" class="path-guide-link">TCP Handshake and Slow Start</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/Serial%20and%20Parallel%20Connections.html" class="path-guide-link">Serial and Parallel Connections</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+2</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../05_Web_Servers/Single-Threaded%20vs%20Concurrent%20IO.html" class="path-guide-link">Single-Threaded vs Concurrent IO</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../05_Web_Servers/Socket%20Accept%20and%20Client%20Identification.html" class="path-guide-link">Socket Accept and Client Identification</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../13_Secure_HTTP/Symmetric%20vs%20Public-Key%20Cryptography.html" class="path-guide-link">Symmetric vs Public-Key Cryptography</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/HTTP%201.0%20Keep-Alive%20and%20Proxy-Connection.html" class="path-guide-link">HTTP 1.0 Keep-Alive and Proxy-Connection</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+1</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="Telnet%20HTTP%20Inspection.html" class="path-guide-link">Telnet HTTP Inspection</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../13_Secure_HTTP/Digital%20Signatures%20and%20X.509%20Certificates.html" class="path-guide-link">Digital Signatures and X.509 Certificates</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+5</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../13_Secure_HTTP/HTTPS%20Scheme%20and%20Port%20443.html" class="path-guide-link">HTTPS Scheme and Port 443</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../05_Web_Servers/Event-Driven%20and%20Multiplexed%20IO.html" class="path-guide-link">Event-Driven and Multiplexed IO</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../05_Web_Servers/Request%20Message%20Parsing.html" class="path-guide-link">Request Message Parsing</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+5</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../05_Web_Servers/Docroots%20and%20Virtual%20Host%20Mapping.html" class="path-guide-link">Docroots and Virtual Host Mapping</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+6</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../08_Gateways_Tunnels_and_Relays/CGI%20and%20Application%20Server%20Gateways.html" class="path-guide-link">CGI and Application Server Gateways</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+6</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../09_Web_Robots/Crawler%20Request%20Headers%20and%20Etiquette.html" class="path-guide-link">Crawler Request Headers and Etiquette</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+7</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../09_Web_Robots/robots.txt%20Directives%20and%20Prefix%20Matching.html" class="path-guide-link">robots.txt Directives and Prefix Matching</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+8</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../09_Web_Robots/HTML%20Robots%20META%20Tags.html" class="path-guide-link">HTML Robots META Tags</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+6</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../05_Web_Servers/MIME%20Typing%20Redirection%20and%20Server%20Logging.html" class="path-guide-link">MIME Typing Redirection and Server Logging</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+6</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../13_Secure_HTTP/SSL%20TLS%20Handshake%20and%20Session%20Keys.html" class="path-guide-link">SSL TLS Handshake and Session Keys</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/Delayed%20Acks%20and%20Nagle%20Algorithm.html" class="path-guide-link">Delayed Acks and Nagle Algorithm</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+5</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/HTTP%201.1%20Persistent%20Connections.html" class="path-guide-link">HTTP 1.1 Persistent Connections</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+6</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/Connection%20Hop-by-Hop%20Header.html" class="path-guide-link">Connection Hop-by-Hop Header</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+5</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../08_Gateways_Tunnels_and_Relays/Blind%20Relays%20and%20Connection%20Pitfalls.html" class="path-guide-link">Blind Relays and Connection Pitfalls</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+6</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../14_Entities_and_Encodings/Chunked%20Transfer%20Encoding.html" class="path-guide-link">Chunked Transfer Encoding</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+7</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../14_Entities_and_Encodings/Content-Encoding%20gzip%20and%20deflate.html" class="path-guide-link">Content-Encoding gzip and deflate</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+8</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../14_Entities_and_Encodings/Delta%20Encoding%20and%20Instance%20Manipulation.html" class="path-guide-link">Delta Encoding and Instance Manipulation</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+6</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../13_Secure_HTTP/Server%20Certificate%20and%20Hostname%20Validation.html" class="path-guide-link">Server Certificate and Hostname Validation</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+6</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/HTTP%20Pipelining.html" class="path-guide-link">HTTP Pipelining</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+7</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/Graceful%20Close%20and%20Half%20Close.html" class="path-guide-link">Graceful Close and Half Close</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+2</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/TIME_WAIT%20and%20Port%20Exhaustion.html" class="path-guide-link">TIME_WAIT and Port Exhaustion</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+7</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">definition</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../13_Secure_HTTP/HTTPS%20CONNECT%20Tunneling.html" class="path-guide-link">HTTPS CONNECT Tunneling</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+7</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../09_Web_Robots/Crawlers%20and%20Robotic%20HTTP.html" class="path-guide-link">Crawlers and Robotic HTTP</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+1</td>
+              <td class="path-relation-cell">Parent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="HTTP%20Connections%20and%20TCP.html" class="path-guide-link">HTTP Connections and TCP</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+2</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/TCP%20Mechanics%20and%20Performance.html" class="path-guide-link">TCP Mechanics and Performance</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../13_Secure_HTTP/Cryptographic%20Foundations.html" class="path-guide-link">Cryptographic Foundations</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/Parallel%20Persistent%20and%20Pipelined%20Connections.html" class="path-guide-link">Parallel Persistent and Pipelined Connections</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../05_Web_Servers/Web%20Server%20Architectures.html" class="path-guide-link">Web Server Architectures</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../05_Web_Servers/Request%20Acceptance%20and%20Parsing.html" class="path-guide-link">Request Acceptance and Parsing</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../06_Proxies/Proxy%20Request%20Semantics.html" class="path-guide-link">Proxy Request Semantics</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../08_Gateways_Tunnels_and_Relays/Protocol%20and%20Resource%20Gateways.html" class="path-guide-link">Protocol and Resource Gateways</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+8</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../09_Web_Robots/Robots%20Exclusion%20Standard.html" class="path-guide-link">Robots Exclusion Standard</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/Connection%20Header%20and%20Closing.html" class="path-guide-link">Connection Header and Closing</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+5</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../14_Entities_and_Encodings/Entity%20Structure%20and%20Sizing.html" class="path-guide-link">Entity Structure and Sizing</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+5</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../08_Gateways_Tunnels_and_Relays/HTTP%20Tunneling%20and%20Relays.html" class="path-guide-link">HTTP Tunneling and Relays</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../13_Secure_HTTP/HTTPS%20and%20TLS%20Handshake.html" class="path-guide-link">HTTPS and TLS Handshake</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+6</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../14_Entities_and_Encodings/Media%20Types%20and%20Content%20Encoding.html" class="path-guide-link">Media Types and Content Encoding</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+7</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../15_Internationalization/Character%20Sets%20and%20Encodings.html" class="path-guide-link">Character Sets and Encodings</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+8</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../15_Internationalization/Language%20Tags%20and%20International%20URIs.html" class="path-guide-link">Language Tags and International URIs</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+9</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../16_Content_Negotiation_and_Transcoding/Negotiation%20Mechanisms.html" class="path-guide-link">Negotiation Mechanisms</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+10</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../16_Content_Negotiation_and_Transcoding/Transcoding%20and%20Content%20Adaptation.html" class="path-guide-link">Transcoding and Content Adaptation</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+6</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../05_Web_Servers/Resource%20Mapping%20and%20Response%20Generation.html" class="path-guide-link">Resource Mapping and Response Generation</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+7</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">description</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../14_Entities_and_Encodings/Validators%20Range%20and%20Delta%20Requests.html" class="path-guide-link">Validators Range and Delta Requests</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+2</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="Overview%20of%20HTTP.html" class="path-guide-link">Overview of HTTP</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../03_HTTP_Messages/HTTP%20Messages.html" class="path-guide-link">HTTP Messages</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../04_Connection_Management/Connection%20Management.html" class="path-guide-link">Connection Management</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../02_URLs_and_Resources/URLs%20and%20Resources.html" class="path-guide-link">URLs and Resources</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../09_Web_Robots/Web%20Robots.html" class="path-guide-link">Web Robots</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../05_Web_Servers/Web%20Servers.html" class="path-guide-link">Web Servers</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+3</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../06_Proxies/Proxies.html" class="path-guide-link">Proxies</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../07_Caching/Caching.html" class="path-guide-link">Caching</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../10_Client_Identification_and_Cookies/Client%20Identification%20and%20Cookies.html" class="path-guide-link">Client Identification and Cookies</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../11_Basic_Authentication/Basic%20Authentication.html" class="path-guide-link">Basic Authentication</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+5</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../12_Digest_Authentication/Digest%20Authentication.html" class="path-guide-link">Digest Authentication</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../14_Entities_and_Encodings/Entities%20and%20Encodings.html" class="path-guide-link">Entities and Encodings</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../08_Gateways_Tunnels_and_Relays/Gateways%20Tunnels%20and%20Relays.html" class="path-guide-link">Gateways Tunnels and Relays</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../15_Internationalization/Internationalization.html" class="path-guide-link">Internationalization</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+5</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../16_Content_Negotiation_and_Transcoding/Content%20Negotiation%20and%20Transcoding.html" class="path-guide-link">Content Negotiation and Transcoding</a>
+                
+              </td>
+            </tr>
+            
+            <tr>
+              <td class="path-step-cell">+4</td>
+              <td class="path-relation-cell">Subsequent</td>
+              <td class="path-scope-cell"><span class="path-scope-badge">explanation</span></td>
+              <td class="path-guide-cell">
+                
+                <a href="../13_Secure_HTTP/Secure%20HTTP.html" class="path-guide-link">Secure HTTP</a>
+                
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </details>
+      
+    </section>
+    
+
+    
+    <figure class="appendix-figure">
+      <pre><code class="language-mermaid">graph LR
+    tcp_ip_foundation["Definition<br/>TCP IP Foundation"]
+    tcp_streams_and_sockets["Definition<br/>TCP Streams and Sockets"]
+    telnet_http_inspection["Definition<br/>Telnet HTTP Inspection"]
+    http_connections_and_tcp["Description<br/>HTTP Connections and TCP"]
+
+    tcp_ip_foundation --> tcp_streams_and_sockets
+    tcp_ip_foundation --> telnet_http_inspection
+    http_connections_and_tcp -.-> tcp_ip_foundation
+
+    click tcp_streams_and_sockets href "../04_Connection_Management/TCP%20Streams%20and%20Sockets.html"
+    click telnet_http_inspection href "Telnet%20HTTP%20Inspection.html"
+    click http_connections_and_tcp href "HTTP%20Connections%20and%20TCP.html"
+
+    classDef default fill:#ffffff,stroke:#1f2937,stroke-width:1.2px,rx:3px,ry:3px;
+    classDef currentGuide fill:#f9fafb,stroke:#000000,stroke-width:2.5px,font-weight:bold;
+    class tcp_ip_foundation currentGuide;
+</code></pre>
+      <figcaption class="appendix-caption">Figure: Localized concept horizon. Solid arrows indicate prerequisites; dashed arrows indicate sub-guide decomposition.</figcaption>
+    </figure>
+    
+  </footer>
+  
+</article>
+</div>
+
+    <script src="../assets/vendor/mermaid/mermaid.min.js"></script>
+    <script>
+      if (typeof mermaid !== "undefined") {
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "neutral",
+          securityLevel: "loose",
+          flowchart: { htmlLabels: true }
+        });
+
+        const renderMermaid = () => {
+          const blocks = document.querySelectorAll("pre code.language-mermaid");
+          blocks.forEach((block) => {
+            const pre = block.parentElement;
+            const container = document.createElement("div");
+            container.className = "mermaid";
+            const clone = block.cloneNode(true);
+            clone.querySelectorAll("br").forEach((br) => {
+              br.parentNode.replaceChild(document.createTextNode("<br/>"), br);
+            });
+            container.textContent = clone.textContent;
+            pre.parentNode.replaceChild(container, pre);
+          });
+          if (document.querySelectorAll(".mermaid").length > 0) {
+            mermaid.run();
+          }
+        };
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", renderMermaid);
+        } else {
+          renderMermaid();
+        }
+      }
+    </script>
+  </body>
+</html>
