@@ -10,7 +10,7 @@ export default function ContactMePage() {
         <meta
           key="description"
           name="description"
-          content="Get in touch with Carter Speerschneider about full-stack software engineering internships, product development, or open-source collaboration."
+          content="Get in touch with Carter Speerschneider about software engineering opportunities, projects, or collaboration."
         />
       </Head>
       <div className="flex flex-col gap-12 w-full">
@@ -20,9 +20,8 @@ export default function ContactMePage() {
             Contact Me.
           </h1>
           <p className="text-lg text-ink-muted max-w-2xl leading-relaxed">
-            I&#39;m actively seeking Full-Stack Software Engineering internship
-            opportunities and always enjoy connecting with other engineers. Feel
-            free to reach out about roles, projects, or open-source
+            I always enjoy connecting with other engineers and builders. Feel
+            free to reach out about opportunities, projects, or open-source
             collaboration.
           </p>
         </section>

@@ -26,7 +26,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         <meta
           key="description"
           name="description"
-          content="Carter Speerschneider — Computer Science student at USF seeking Full-Stack Software Engineering internships. Experience with TypeScript, React, TanStack, Hono, Go, Python, and PostgreSQL."
+          content="Carter Speerschneider — Software engineer building web applications, backend systems, and developer tools."
         />
         <title key="title">Carter Speerschneider — Portfolio</title>
       </Head>
